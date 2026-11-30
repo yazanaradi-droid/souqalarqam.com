@@ -1795,7 +1795,7 @@
     return FEATURED_PRICES[p] + ' ' + translations['pkg.jod'][currentLang];
   }
   /* In the app a featured ad is bought through the App Store / Google Play only (store rules): no codes. */
-  async function storeBuy(lid, plan){
+  async function storeBuy(lid, plan, retried){
     const NP = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.NativePurchases;
     if(!NP || !sb) throw new Error('NO_STORE');
     const a = await sb.functions.invoke('iap-intent', {body:{listing_id:lid, plan:plan}});
@@ -1803,12 +1803,27 @@
     const tx = await NP.purchaseProduct({productIdentifier:a.data.product, productType:'inapp', appAccountToken:a.data.token, isConsumable:true, quantity:1});
     const job = {intent:a.data.token, transaction_id:String(tx.transactionId)};
     try{ localStorage.setItem('souq_iap_pending', JSON.stringify(job)); }catch(e){}
-    await storeVerify(job);
+    const res = await storeVerify(job);
+    // The store handed back an older, unfinished purchase (it belongs to another ad and is now settled).
+    // This ad is not featured yet, so run one fresh purchase instead of reporting success.
+    if(res && res.replay){
+      if(retried) throw new Error('REPLAY');
+      return storeBuy(lid, plan, true);
+    }
+  }
+  // Tell the store a purchase is settled on our side, so the same product can be bought again (iOS only).
+  async function storeFinish(txId){
+    try{
+      const C = window.Capacitor, NP = C && C.Plugins && C.Plugins.NativePurchases;
+      if(NP && NP.finishTransaction && C.getPlatform && C.getPlatform() === 'ios') await NP.finishTransaction({transactionId:String(txId)});
+    }catch(e){}
   }
   async function storeVerify(job){
     const v = await sb.functions.invoke('iap-verify', {body:job});
     if(v.error || !v.data || !v.data.ok) throw new Error('VERIFY');
     try{ localStorage.removeItem('souq_iap_pending'); }catch(e){}
+    await storeFinish(job.transaction_id);
+    return v.data;
   }
   // A purchase that was paid but not confirmed to our server (network dropped) is retried at the next start.
   async function retryPendingPurchase(){

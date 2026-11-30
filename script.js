@@ -1812,17 +1812,24 @@
     }
   }
   // Tell the store a purchase is settled on our side, so the same product can be bought again (iOS only).
+  // Returns a short status string (shown to the server log on the next call, so a failure can be diagnosed).
   async function storeFinish(txId){
-    try{
-      const C = window.Capacitor, NP = C && C.Plugins && C.Plugins.NativePurchases;
-      if(NP && NP.finishTransaction && C.getPlatform && C.getPlatform() === 'ios') await NP.finishTransaction({transactionId:String(txId)});
-    }catch(e){}
+    const C = window.Capacitor, NP = C && C.Plugins && C.Plugins.NativePurchases;
+    if(!NP || !C.getPlatform || C.getPlatform() !== 'ios') return 'skip';
+    const id = String(txId); let out = [];
+    for(const [name, args] of [['finishTransaction', {transactionId:id}], ['acknowledgePurchase', {purchaseToken:id}]]){
+      if(typeof NP[name] !== 'function'){ out.push(name + ':missing'); continue; }
+      try{ await NP[name](args); out.push(name + ':ok'); return out.join(','); }
+      catch(e){ out.push(name + ':' + String((e && (e.message || e.code)) || e).slice(0, 80)); }
+    }
+    return out.join(',');
   }
+  let lastFinish = '';
   async function storeVerify(job){
-    const v = await sb.functions.invoke('iap-verify', {body:job});
+    const v = await sb.functions.invoke('iap-verify', {body: lastFinish ? Object.assign({diag:lastFinish}, job) : job});
     if(v.error || !v.data || !v.data.ok) throw new Error('VERIFY');
     try{ localStorage.removeItem('souq_iap_pending'); }catch(e){}
-    await storeFinish(job.transaction_id);
+    lastFinish = await storeFinish(job.transaction_id);
     return v.data;
   }
   // A purchase that was paid but not confirmed to our server (network dropped) is retried at the next start.

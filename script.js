@@ -1817,9 +1817,10 @@
     const C = window.Capacitor, NP = C && C.Plugins && C.Plugins.NativePurchases;
     if(!NP || !C.getPlatform || C.getPlatform() !== 'ios') return 'skip';
     const id = String(txId); let out = [];
-    for(const [name, args] of [['finishTransaction', {transactionId:id}], ['acknowledgePurchase', {purchaseToken:id}]]){
+    // Run both: acknowledgePurchase finishes the StoreKit 2 transaction on iOS; finishTransaction is kept as well.
+    for(const [name, args] of [['acknowledgePurchase', {purchaseToken:id}], ['finishTransaction', {transactionId:id}]]){
       if(typeof NP[name] !== 'function'){ out.push(name + ':missing'); continue; }
-      try{ await NP[name](args); out.push(name + ':ok'); return out.join(','); }
+      try{ await NP[name](args); out.push(name + ':ok'); }
       catch(e){ out.push(name + ':' + String((e && (e.message || e.code)) || e).slice(0, 80)); }
     }
     return out.join(',');

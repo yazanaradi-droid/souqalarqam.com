@@ -727,7 +727,7 @@
   /* ============ Supabase (shared database + accounts) ============ */
   const SUPABASE_URL = 'https://cjuxikvqdablznqhslpm.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_Y39vuvjU2AfkmJyl0buCRQ_dRmIitly';   // public (publishable) key, safe in the browser
-  const sb = (window.supabase && window.supabase.createClient) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+  const sb = (window.supabase && window.supabase.createClient) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {auth:{lock: async (_name, _timeout, fn) => await fn()}}) : null;   // no cross-tab Web Lock: a stuck lock froze every request and looked like a logout
   /* any call that changes ads clears the 30-second feed cache first, so a seller (or the admin) always sees the change at once */
   if(sb){
     const _rpc = sb.rpc.bind(sb);

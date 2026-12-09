@@ -1347,3 +1347,9 @@ html[dir="rtl"] .hero-home h1{line-height:1.45;}
 html[dir="rtl"] .page-hero h1{font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:800; line-height:1.35; letter-spacing:0;}
 /* details-page number box: no white fill, it takes the page colour and keeps the blue frame */
 .number-lg{background:transparent !important;}
+
+/* AR/EN parity site-wide: Arabic letterforms sit visually smaller than Latin at the same px, so the Arabic side is scaled up ~8% (all rem-based sizes follow) and section headings match the English ones */
+html[dir="rtl"]{font-size:108%;}
+html[dir="rtl"] .section-head h2{font-size:2.4rem; font-weight:800;}
+@media (max-width:640px){ html[dir="rtl"]{font-size:103%;} }
+@media (max-width:640px){ html[dir="rtl"] .page-hero h1{font-size:2.2rem;} }

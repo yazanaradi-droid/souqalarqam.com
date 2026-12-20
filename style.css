@@ -1375,3 +1375,7 @@ html[dir="rtl"] .page-hero h1{font-size:clamp(2.2rem,4.2vw,3.3rem);}
 .static-listings a{color:var(--text);font-weight:600}
 .listing-static p{line-height:1.8;color:var(--muted);max-width:760px}
 .listing-static .detail-number{font-size:2rem;font-weight:800;letter-spacing:.06em;text-align:center;padding:18px 0}
+
+/* 4 operator codes in a 2x2 grid */
+.cat-visual-4{display:grid !important; grid-template-columns:repeat(2,auto); justify-content:center; align-content:center; gap:10px 12px;}
+.cat-visual-4 .cat-phone{font-size:1.6rem; padding:7px 16px; text-align:center;}

@@ -628,7 +628,7 @@
   /* list: [{value, ownPrice}], o: {total: pkg price or '', multi: bool} */
   async function buildNumbersCanvas(list, o){
     await loadPlateFonts();
-    const n = list.length, multi = !!o.multi, cols = n >= 4 ? 2 : 1, SC = 2;
+    const n = list.length, multi = !!o.multi, cols = n >= 5 ? 2 : 1, SC = 2;
     const hasTotal = multi && o.total !== '' && o.total != null && !isNaN(parseFloat(o.total));
     const own = x => x.ownPrice !== '' && x.ownPrice != null && !isNaN(parseFloat(x.ownPrice));
     const anyOwn = multi && !hasTotal && list.some(own);

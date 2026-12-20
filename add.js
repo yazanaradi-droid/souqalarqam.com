@@ -4,14 +4,14 @@
     en: {
       plate1:'Add a new plate', plateN:'Add new plates (multiple)', num1:'Add a new number', numN:'Add new numbers (multiple)',
       note:'Fields marked * are required; the price is optional. You can use the letters X, Y and Z to hide some digits.', code:'Code', number:'Plate number', mobile:'Phone number', prefix:'Code', mobile7:'Number (7 digits)', price:'Price (JOD, optional)', pkgPrice:'Package price (JOD, optional)', pkgHint:'All items you add here are shown together as one package with one price. Leave empty for "Contact for price".',
-      addRow:'+ Add a new row (max 6)', submit:'Advertise now', login:'Please log in to add listings.', loginBtn:'Log in',
+      addRow:'+ Add a new row (max 4)', submit:'Advertise now', login:'Please log in to add listings.', loginBtn:'Log in',
       bad:'Check this row', badPrice:'Price must be a number (digits only)', badCode:'Enter a plate code (1 or 2 digits)', badNum:'Enter the plate number (up to 5 digits)', badPre:'Choose the code: 077, 078 or 079', badMob:'Enter the 7 remaining digits', req:'required', opt:'optional', cfmTitle:'Confirm publishing', cfmBody:'The following will be published on the site:', cfmOk:'Confirm and publish', cfmBack:'Go back and edit', ok:'Published ✓', upd:'Updated ✓', dup:'Already listed by another account', rate:'Posting limit reached, try later', banned:'Account suspended', err:'Could not save',
       done:'Done', toDash:'Go to my listings', toSite:'View on the site', more:'Add more', empty:'Fill at least one row.', remove:'Remove', loading:'Loading…', pricePh:'Contact for price'
     },
     ar: {
       plate1:'إضافة لوحة جديدة', plateN:'إضافة لوحات جديدة (متعددة)', num1:'إضافة رقم جديد', numN:'إضافة أرقام جديدة (متعددة)',
       note:'الحقول المعلّمة بـ * مطلوبة، والسعر اختياري. يمكنك استخدام الأحرف X وY وZ لإخفاء بعض الأرقام.', code:'الرمز', number:'رقم اللوحة', mobile:'رقم الهاتف', prefix:'الكود', mobile7:'الرقم (7 أرقام)', price:'السعر (دينار، اختياري)', pkgPrice:'سعر الباقة (دينار، اختياري)', pkgHint:'كل ما تضيفه هنا يظهر معاً كباقة واحدة بسعر واحد. اتركه فارغاً لتظهر عبارة «تواصل للسعر».',
-      addRow:'+ إضافة خانة جديدة (الحد الأقصى 6)', submit:'أعلن الآن', login:'سجّل الدخول لإضافة الإعلانات.', loginBtn:'تسجيل الدخول',
+      addRow:'+ إضافة خانة جديدة (الحد الأقصى 4)', submit:'أعلن الآن', login:'سجّل الدخول لإضافة الإعلانات.', loginBtn:'تسجيل الدخول',
       bad:'تحقق من هذا الصف', badPrice:'السعر يجب أن يكون أرقاماً فقط', badCode:'أدخل رمز اللوحة (رقم أو رقمان)', badNum:'أدخل رقم اللوحة (حتى 5 أرقام)', badPre:'اختر الكود: 077 أو 078 أو 079', badMob:'أدخل الأرقام السبعة المتبقية', req:'مطلوب', opt:'اختياري', cfmTitle:'تأكيد النشر', cfmBody:'سيتم نشر الإعلانات التالية على الموقع:', cfmOk:'تأكيد ونشر', cfmBack:'رجوع وتعديل', ok:'تم النشر ✓', upd:'تم التحديث ✓', dup:'معروض مسبقاً من حساب آخر', rate:'وصلت إلى حد النشر، حاول لاحقاً', banned:'الحساب موقوف', err:'تعذّر الحفظ',
       done:'تم', toDash:'الذهاب إلى إعلاناتي', toSite:'عرض في الموقع', more:'إضافة المزيد', empty:'املأ صفاً واحداً على الأقل.', remove:'حذف', loading:'جارٍ التحميل…', pricePh:'تواصل للسعر'
     }
@@ -20,7 +20,7 @@
   const q = new URLSearchParams(location.search);
   const type = q.get('type') === 'number' ? 'number' : 'plate';
   const multi = q.get('mode') === 'multi';
-  const MAXROWS = 6, START_ROWS = 4;
+  const MAXROWS = 4, START_ROWS = 2;
   let rows = 0;
   const card = () => document.getElementById('addCard');
   const AR = '٠١٢٣٤٥٦٧٨٩', FA = '۰۱۲۳۴۵۶۷۸۹';

@@ -769,7 +769,7 @@ body{overflow-x:clip;}
 @media (max-width:600px){ .search-main select{flex:1 1 45%;} .search-main .search-more-btn{flex:1 1 45%; justify-content:center;} }
 
 /* ===== package offer card ===== */
-.pkg-card{grid-column:span 2;}
+.pkg-card{grid-column:span 1;}
 @media (max-width:820px){ .pkg-card{grid-column:span 1;} }
 .pkg-title{font-family:var(--font-display); font-weight:800; font-size:1.15rem; color:#E5484D; margin:2px 0 8px; padding-inline-end:90px;}
 .pkg-frame{position:relative; border:2px solid #F4A6B4; border-radius:12px; padding:12px; background:#fff;}
@@ -1416,3 +1416,7 @@ html[dir="rtl"] .page-hero h1{font-size:clamp(2.2rem,4.2vw,3.3rem);}
 .pkg-price-bottom{text-align:center; margin-top:14px; padding-top:12px; border-top:1px dashed var(--line); font-size:1.5rem;}
 .pkg-grid:has(.pkg-ncell){grid-template-columns:repeat(auto-fit,minmax(210px,1fr));}
 .pkg-card-num .pkg-frame{padding:16px 14px;}
+
+/* packages: one compact card, items stacked in a single column (2 to 4 plates / numbers) */
+.pkg-card .pkg-grid, .pkg-ngrid{grid-template-columns:1fr !important; gap:10px;}
+.pkg-card .pkg-cell .plate{width:100%; max-width:340px;}

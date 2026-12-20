@@ -1422,9 +1422,9 @@ html[dir="rtl"] .page-hero h1{font-size:clamp(2.2rem,4.2vw,3.3rem);}
 .pkg-card .pkg-cell .plate{width:100%; max-width:340px;}
 
 /* every package card has the same frame size, whether it holds 2, 3 or 4 items: the items share the height */
-.pkg-card .pkg-frame{--fh:250px; --bb:0px; --pp:0px; --item:calc((var(--fh) - 30px - var(--bb) - (var(--n) - 1) * 8px) / var(--n));
+.pkg-card .pkg-frame{--fh:262px; --bb:0px; --pp:0px; --item:calc((var(--fh) - 44px - var(--bb) - (var(--n) - 1) * 8px) / var(--n));
   height:var(--fh); box-sizing:border-box; display:flex; flex-direction:column; justify-content:space-evenly; padding:10px 12px; overflow:hidden;}
-.pkg-card .pkg-frame.pkg-has-bottom{--bb:46px;}
+.pkg-card .pkg-frame.pkg-has-bottom{--bb:52px;}
 .pkg-card .pkg-frame.pkg-has-own{--pp:20px;}
 .pkg-card .pkg-grid, .pkg-card .pkg-ngrid{flex:1; display:flex !important; flex-direction:column; justify-content:space-evenly; gap:8px; min-height:0;}
 .pkg-card .pkg-cell, .pkg-card .pkg-ncell{flex:none; margin:0; gap:0;}

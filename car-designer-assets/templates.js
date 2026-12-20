@@ -124,7 +124,7 @@ const TEMPLATES = [
     "name": "Toyota Land Cruiser 300",
     "short": "Land Cruiser",
     "category": "suv",
-    "file": "landcruiser-front-v2.webp",
+    "file": "landcruiser-front-v3.webp",
     "quad": [
       [
         444,

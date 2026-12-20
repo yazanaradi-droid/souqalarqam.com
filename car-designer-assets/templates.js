@@ -4,32 +4,32 @@ const TEMPLATES = [
     "name": "Land Rover Defender",
     "short": "Defender",
     "category": "suv",
-    "file": "suv-clean-v13.webp",
+    "file": "suv-front-v2.webp",
     "quad": [
       [
-        824,
-        934
+        495,
+        913.84
       ],
       [
-        1047,
-        930
+        759,
+        913.84
       ],
       [
-        1047,
-        988
+        759,
+        972.14
       ],
       [
-        824,
-        994
+        495,
+        972.14
       ]
     ],
-    "thumb": "suv-clean-v13-thumb.webp",
+    "thumb": "suv-front-v2-thumb.webp",
     "mount": {
-      "cx": 935.5,
-      "cy": 961.5,
-      "width": 223.0,
-      "rise": -4,
-      "height": 49.24583333333333,
+      "cx": 627,
+      "cy": 942.99,
+      "width": 264,
+      "rise": 0,
+      "height": 58.3,
       "shade": 0.13,
       "noAdapter": true
     },
@@ -44,32 +44,32 @@ const TEMPLATES = [
     "name": "Range Rover",
     "short": "Range Rover",
     "category": "suv",
-    "file": "luxury-clean-v13.webp",
+    "file": "luxury-front-v2.webp",
     "quad": [
       [
-        837,
-        864
+        483,
+        862.375
       ],
       [
-        1022,
-        861
+        783,
+        862.375
       ],
       [
-        1023,
-        917
+        783,
+        928.625
       ],
       [
-        837,
-        921
+        483,
+        928.625
       ]
     ],
-    "thumb": "luxury-clean-v13-thumb.webp",
+    "thumb": "luxury-front-v2-thumb.webp",
     "mount": {
-      "cx": 930,
-      "cy": 891.5,
-      "width": 185.5,
+      "cx": 633,
+      "cy": 895.5,
+      "width": 300,
       "rise": 0,
-      "height": 40.96458333333333,
+      "height": 66.25,
       "shade": 0.07,
       "noAdapter": true
     },
@@ -84,32 +84,32 @@ const TEMPLATES = [
     "name": "Mercedes-Benz G63",
     "short": "G-Class",
     "category": "suv",
-    "file": "gclass-clean-v13.webp",
+    "file": "gclass-front-v2.webp",
     "quad": [
       [
-        888,
-        907
+        486,
+        899.875
       ],
       [
-        1094,
-        897
+        786,
+        899.875
       ],
       [
-        1094,
-        956
+        786,
+        966.125
       ],
       [
-        888,
-        967
+        486,
+        966.125
       ]
     ],
-    "thumb": "gclass-clean-v13-thumb.webp",
+    "thumb": "gclass-front-v2-thumb.webp",
     "mount": {
-      "cx": 991.0,
-      "cy": 931.75,
-      "width": 206.0,
-      "rise": -8,
-      "height": 45.49166666666667,
+      "cx": 636,
+      "cy": 933,
+      "width": 300,
+      "rise": 0,
+      "height": 66.25,
       "shade": 0.18,
       "noAdapter": true
     },
@@ -124,32 +124,32 @@ const TEMPLATES = [
     "name": "Toyota Land Cruiser 300",
     "short": "Land Cruiser",
     "category": "suv",
-    "file": "landcruiser-clean-v13.webp",
+    "file": "landcruiser-front-v2.webp",
     "quad": [
       [
-        906,
-        953
+        444,
+        952.5875
       ],
       [
-        1080,
-        945
+        810,
+        952.5875
       ],
       [
-        1080,
-        1001
+        810,
+        1033.4125
       ],
       [
-        907,
-        1009
+        444,
+        1033.4125
       ]
     ],
-    "thumb": "landcruiser-clean-v13-thumb.webp",
+    "thumb": "landcruiser-front-v2-thumb.webp",
     "mount": {
-      "cx": 993.25,
-      "cy": 977.0,
-      "width": 173.5,
-      "rise": -6,
-      "height": 38.31458333333333,
+      "cx": 627,
+      "cy": 993,
+      "width": 366,
+      "rise": 0,
+      "height": 80.825,
       "shade": 0.12,
       "noAdapter": true
     },
@@ -164,32 +164,32 @@ const TEMPLATES = [
     "name": "Jeep Wrangler Rubicon",
     "short": "Wrangler",
     "category": "suv",
-    "file": "wrangler-clean-v13.webp",
+    "file": "wrangler-front-v2.webp",
     "quad": [
       [
-        940,
-        902
+        462,
+        917.5625
       ],
       [
-        1101,
-        894
+        792,
+        917.5625
       ],
       [
-        1101,
-        958
+        792,
+        990.4375
       ],
       [
-        940,
-        965
+        462,
+        990.4375
       ]
     ],
-    "thumb": "wrangler-clean-v13-thumb.webp",
+    "thumb": "wrangler-front-v2-thumb.webp",
     "mount": {
-      "cx": 1020.5,
-      "cy": 929.75,
-      "width": 161.0,
-      "rise": -6,
-      "height": 35.55416666666667,
+      "cx": 627,
+      "cy": 954,
+      "width": 330,
+      "rise": 0,
+      "height": 72.875,
       "shade": 0.17,
       "noAdapter": true
     },
@@ -204,32 +204,32 @@ const TEMPLATES = [
     "name": "Porsche 911 GT3",
     "short": "Porsche 911",
     "category": "sport",
-    "file": "porsche-clean-v13.webp",
+    "file": "porsche-front-v2.webp",
     "quad": [
       [
-        906,
-        947
+        462,
+        913.9
       ],
       [
-        1107,
-        932
+        798,
+        913.9
       ],
       [
-        1107,
-        995
+        798,
+        988.1
       ],
       [
-        906,
-        1009
+        462,
+        988.1
       ]
     ],
-    "thumb": "porsche-clean-v13-thumb.webp",
+    "thumb": "porsche-front-v2-thumb.webp",
     "mount": {
-      "cx": 1006.5,
-      "cy": 970.75,
-      "width": 201.0,
-      "rise": -10,
-      "height": 44.3875,
+      "cx": 630,
+      "cy": 951,
+      "width": 336,
+      "rise": 0,
+      "height": 74.2,
       "shade": 0.08,
       "noAdapter": true
     },
@@ -244,32 +244,32 @@ const TEMPLATES = [
     "name": "Ferrari Roma",
     "short": "Ferrari Roma",
     "category": "sport",
-    "file": "ferrari-clean-v13.webp",
+    "file": "ferrari-front-v2.webp",
     "quad": [
       [
-        897,
-        1000
+        457.5,
+        960.06875
       ],
       [
-        1082,
-        991
+        796.5,
+        960.06875
       ],
       [
-        1082,
-        1046
+        796.5,
+        1034.93125
       ],
       [
-        897,
-        1057
+        457.5,
+        1034.93125
       ]
     ],
-    "thumb": "ferrari-clean-v13-thumb.webp",
+    "thumb": "ferrari-front-v2-thumb.webp",
     "mount": {
-      "cx": 989.5,
-      "cy": 1023.5,
-      "width": 185.0,
-      "rise": -8,
-      "height": 40.854166666666664,
+      "cx": 627,
+      "cy": 997.5,
+      "width": 339,
+      "rise": 0,
+      "height": 74.8625,
       "shade": 0.12,
       "noAdapter": true
     },
@@ -284,32 +284,32 @@ const TEMPLATES = [
     "name": "McLaren 720S",
     "short": "McLaren 720S",
     "category": "sport",
-    "file": "mclaren-clean-v13.webp",
+    "file": "mclaren-front-v2.webp",
     "quad": [
       [
-        862,
-        940
+        462,
+        874.9
       ],
       [
-        1074,
-        937
+        798,
+        874.9
       ],
       [
-        1074,
-        1000
+        798,
+        949.1
       ],
       [
-        862,
-        1006
+        462,
+        949.1
       ]
     ],
-    "thumb": "mclaren-clean-v13-thumb.webp",
+    "thumb": "mclaren-front-v2-thumb.webp",
     "mount": {
-      "cx": 968.0,
-      "cy": 970.75,
-      "width": 212.0,
-      "rise": -3,
-      "height": 46.81666666666667,
+      "cx": 630,
+      "cy": 912,
+      "width": 336,
+      "rise": 0,
+      "height": 74.2,
       "shade": 0.15,
       "noAdapter": true
     },
@@ -321,35 +321,35 @@ const TEMPLATES = [
   },
   {
     "id": "lambo",
-    "name": "Lamborghini Hurac\u00e1n",
+    "name": "Lamborghini Huracán",
     "short": "Lamborghini",
     "category": "sport",
-    "file": "lambo-clean-v13.webp",
+    "file": "lambo-front-v2.webp",
     "quad": [
       [
-        859,
-        974
+        462,
+        910.9
       ],
       [
-        1076,
-        963
+        798,
+        910.9
       ],
       [
-        1076,
-        1028
+        798,
+        985.1
       ],
       [
-        859,
-        1042
+        462,
+        985.1
       ]
     ],
-    "thumb": "lambo-clean-v13-thumb.webp",
+    "thumb": "lambo-front-v2-thumb.webp",
     "mount": {
-      "cx": 967.5,
-      "cy": 1001.75,
-      "width": 217.0,
-      "rise": -7,
-      "height": 47.920833333333334,
+      "cx": 630,
+      "cy": 948,
+      "width": 336,
+      "rise": 0,
+      "height": 74.2,
       "shade": 0.17,
       "noAdapter": true
     },
@@ -364,32 +364,32 @@ const TEMPLATES = [
     "name": "Nissan GT-R",
     "short": "Nissan GT-R",
     "category": "sport",
-    "file": "gtr-clean-v13.webp",
+    "file": "gtr-front-v2.webp",
     "quad": [
       [
-        876,
-        888
+        453,
+        875.9125
       ],
       [
-        1078,
-        880
+        807,
+        875.9125
       ],
       [
-        1078,
-        948
+        807,
+        954.0875
       ],
       [
-        876,
-        958
+        453,
+        954.0875
       ]
     ],
-    "thumb": "gtr-clean-v13-thumb.webp",
+    "thumb": "gtr-front-v2-thumb.webp",
     "mount": {
-      "cx": 977.0,
-      "cy": 918.5,
-      "width": 202.0,
-      "rise": -7,
-      "height": 44.608333333333334,
+      "cx": 630,
+      "cy": 915,
+      "width": 354,
+      "rise": 0,
+      "height": 78.175,
       "shade": 0.2,
       "noAdapter": true
     },
@@ -404,32 +404,32 @@ const TEMPLATES = [
     "name": "Rolls-Royce Ghost",
     "short": "Rolls-Royce",
     "category": "luxury",
-    "file": "rolls-clean-v13.webp",
+    "file": "rolls-front-v2.webp",
     "quad": [
       [
-        922,
-        962
+        460.5,
+        901.56875
       ],
       [
-        1089,
-        954
+        799.5,
+        901.56875
       ],
       [
-        1089,
-        1005
+        799.5,
+        976.43125
       ],
       [
-        922,
-        1016
+        460.5,
+        976.43125
       ]
     ],
-    "thumb": "rolls-clean-v13-thumb.webp",
+    "thumb": "rolls-front-v2-thumb.webp",
     "mount": {
-      "cx": 1005.5,
-      "cy": 984.25,
-      "width": 167.0,
-      "rise": -8,
-      "height": 36.87916666666667,
+      "cx": 630,
+      "cy": 939,
+      "width": 339,
+      "rise": 0,
+      "height": 74.8625,
       "shade": 0.11,
       "noAdapter": true
     },
@@ -444,32 +444,32 @@ const TEMPLATES = [
     "name": "Bentley Flying Spur",
     "short": "Bentley",
     "category": "luxury",
-    "file": "bentley-clean-v13.webp",
+    "file": "bentley-front-v2.webp",
     "quad": [
       [
-        856,
-        957
+        465,
+        930.225
       ],
       [
-        1056,
-        949
+        789,
+        930.225
       ],
       [
-        1056,
-        1007
+        789,
+        1001.775
       ],
       [
-        856,
-        1014
+        465,
+        1001.775
       ]
     ],
-    "thumb": "bentley-clean-v13-thumb.webp",
+    "thumb": "bentley-front-v2-thumb.webp",
     "mount": {
-      "cx": 956.0,
-      "cy": 981.75,
-      "width": 200.0,
-      "rise": -4,
-      "height": 44.166666666666664,
+      "cx": 627,
+      "cy": 966,
+      "width": 324,
+      "rise": 0,
+      "height": 71.55,
       "shade": 0.16,
       "noAdapter": true
     },
@@ -484,32 +484,32 @@ const TEMPLATES = [
     "name": "Mercedes-Benz S-Class",
     "short": "S-Class",
     "category": "luxury",
-    "file": "sclass-clean-v13.webp",
+    "file": "sclass-front-v2.webp",
     "quad": [
       [
-        859,
-        983
+        451.5,
+        939.90625
       ],
       [
-        1053,
-        976
+        796.5,
+        939.90625
       ],
       [
-        1053,
-        1031
+        796.5,
+        1016.09375
       ],
       [
-        859,
-        1040
+        451.5,
+        1016.09375
       ]
     ],
-    "thumb": "sclass-clean-v13-thumb.webp",
+    "thumb": "sclass-front-v2-thumb.webp",
     "mount": {
-      "cx": 956.0,
-      "cy": 1007.5,
-      "width": 194.0,
-      "rise": -6,
-      "height": 42.84166666666667,
+      "cx": 624,
+      "cy": 978,
+      "width": 345,
+      "rise": 0,
+      "height": 76.1875,
       "shade": 0.18,
       "noAdapter": true
     },
@@ -524,32 +524,32 @@ const TEMPLATES = [
     "name": "BMW 7 Series",
     "short": "BMW 7 Series",
     "category": "luxury",
-    "file": "bmw-clean-v13.webp",
+    "file": "bmw-front-v2.webp",
     "quad": [
       [
-        862,
-        973
+        462,
+        982.9
       ],
       [
-        1044,
-        964
+        798,
+        982.9
       ],
       [
-        1044,
-        1013
+        798,
+        1057.1
       ],
       [
-        862,
-        1022
+        462,
+        1057.1
       ]
     ],
-    "thumb": "bmw-clean-v13-thumb.webp",
+    "thumb": "bmw-front-v2-thumb.webp",
     "mount": {
-      "cx": 953.0,
-      "cy": 993.0,
-      "width": 182.0,
-      "rise": -7,
-      "height": 40.19166666666667,
+      "cx": 630,
+      "cy": 1020,
+      "width": 336,
+      "rise": 0,
+      "height": 74.2,
       "shade": 0.13,
       "noAdapter": true
     },
@@ -564,32 +564,32 @@ const TEMPLATES = [
     "name": "Audi A8",
     "short": "Audi A8",
     "category": "luxury",
-    "file": "audi-clean-v13.webp",
+    "file": "audi-front-v2.webp",
     "quad": [
       [
-        869,
-        972
+        463.5,
+        898.56875
       ],
       [
-        1051,
-        965
+        802.5,
+        898.56875
       ],
       [
-        1051,
-        1020
+        802.5,
+        973.43125
       ],
       [
-        869,
-        1026
+        463.5,
+        973.43125
       ]
     ],
-    "thumb": "audi-clean-v13-thumb.webp",
+    "thumb": "audi-front-v2-thumb.webp",
     "mount": {
-      "cx": 960.0,
-      "cy": 995.75,
-      "width": 182.0,
-      "rise": -3,
-      "height": 40.19166666666667,
+      "cx": 633,
+      "cy": 936,
+      "width": 339,
+      "rise": 0,
+      "height": 74.8625,
       "shade": 0.12,
       "noAdapter": true
     },

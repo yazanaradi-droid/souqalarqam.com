@@ -600,8 +600,70 @@
     }
     return plateFontsP;
   }
+  /* ===== image of a phone number / number package: carrier logo inside the framed number, price(s), site mark ===== */
+  const NI = {line:'#3B5BDB', fill:'#F2F5FF', ink:'#16224F', price:'#E0263B', mute:'#6B7390', ok:'#FFFFFF'};
+  function niPlainPrice(p){
+    const n = parseFloat(p); const ar = currentLang === 'ar';
+    if(p === '' || p == null || isNaN(n)) return translations['price.contact'][currentLang];
+    const num = n.toLocaleString('en-US', {minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2});
+    return ar ? num + ' دينار أردني' : num + ' JOD';
+  }
+  function niRound(g, x, y, w, h, r){ g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+  function niLogo(c){
+    return new Promise(res => { if(!c) return res(null); const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = new URL('images/carriers/' + c + '.png', document.baseURI).href; });
+  }
+  async function niBox(g, v, x, y, w, h){
+    const c = carrierOf(v), logo = await niLogo(c);
+    niRound(g, x, y, w, h, h * .22); g.fillStyle = NI.fill; g.fill(); g.lineWidth = Math.max(3, h * .04); g.strokeStyle = NI.line; g.stroke();
+    const padX = h * .22; let lx = x + padX, lw = 0;
+    if(logo){ lw = h * .62 * (logo.width / logo.height); lw = Math.min(lw, h * 1.3); const lh = lw * (logo.height / logo.width); g.drawImage(logo, lx, y + (h - lh) / 2, lw, lh); }
+    else if(c){
+      const nm = translations['carrier.' + c][currentLang]; g.font = '800 ' + Math.round(h * .24) + 'px "SAP Cairo", Arial'; const tw = g.measureText(nm).width + h * .3;
+      niRound(g, lx, y + h * .29, tw, h * .42, h * .21); g.fillStyle = 'rgba(59,91,219,.14)'; g.fill(); g.fillStyle = NI.line; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(nm, lx + tw / 2, y + h * .5 + 1); lw = tw;
+    }
+    const gap = lw ? h * .2 : 0, ax = lx + lw + gap, aw = x + w - padX - ax, txt = fmtMobile(v);
+    let fs = h * .56; g.font = '700 ' + fs + 'px "SAP Barlow", "Arial Narrow", Arial'; const m = g.measureText(txt).width; if(m > aw) fs = fs * aw / m;
+    g.font = '700 ' + fs + 'px "SAP Barlow", "Arial Narrow", Arial'; g.fillStyle = NI.ink; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, ax + aw / 2, y + h * .5 + fs * .04);
+  }
+  /* list: [{value, ownPrice}], o: {total: pkg price or '', multi: bool} */
+  async function buildNumbersCanvas(list, o){
+    await loadPlateFonts();
+    const n = list.length, multi = !!o.multi, cols = n >= 4 ? 2 : 1, SC = 2;
+    const hasTotal = multi && o.total !== '' && o.total != null && !isNaN(parseFloat(o.total));
+    const own = x => x.ownPrice !== '' && x.ownPrice != null && !isNaN(parseFloat(x.ownPrice));
+    const anyOwn = multi && !hasTotal && list.some(own);
+    const single = !multi;
+    const W = single ? 1100 : (cols === 2 ? 1300 : 900), pad = single ? 70 : 56, gx = 34, gy = 26;
+    const cw = (W - pad * 2 - gx * (cols - 1)) / cols, bh = single ? 190 : 124, ph = anyOwn ? 58 : 0, rows = Math.ceil(n / cols);
+    let bottom = '';
+    if(single) bottom = niPlainPrice(o.total);
+    else if(hasTotal) bottom = niPlainPrice(o.total);
+    else if(!anyOwn) bottom = translations['price.contact'][currentLang];
+    const gridH = rows * (bh + ph) + (rows - 1) * gy, bottomH = bottom ? 100 : 0, footH = 60;
+    const H = pad + gridH + bottomH + footH + pad * .6;
+    const c = document.createElement('canvas'); c.width = W * SC; c.height = Math.round(H) * SC; const g = c.getContext('2d'); g.scale(SC, SC);
+    g.fillStyle = NI.ok; g.fillRect(0, 0, W, H);
+    if(multi){ niRound(g, 18, 18, W - 36, H - 36, 34); g.lineWidth = 4; g.strokeStyle = NI.line; g.stroke(); }
+    for(let i = 0; i < n; i++){
+      const r = Math.floor(i / cols), k = i % cols, x = pad + k * (cw + gx), y = pad + r * (bh + ph + gy);
+      await niBox(g, list[i].value, x, y, cw, bh);
+      if(anyOwn){ g.font = '700 30px "SAP Cairo", Arial'; g.fillStyle = NI.price; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(niPlainPrice(own(list[i]) ? list[i].ownPrice : ''), x + cw / 2, y + bh + ph / 2 + 2); }
+    }
+    let yy = pad + gridH;
+    if(bottom){
+      if(multi){ g.strokeStyle = 'rgba(59,91,219,.35)'; g.lineWidth = 2; g.setLineDash([8, 8]); g.beginPath(); g.moveTo(pad, yy + 22); g.lineTo(W - pad, yy + 22); g.stroke(); g.setLineDash([]); }
+      g.font = '800 ' + (single ? 54 : 48) + 'px "SAP Cairo", Arial'; g.fillStyle = NI.price; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(bottom, W / 2, yy + 62);
+    }
+    g.font = '700 30px "SAP Inter", Arial'; g.fillStyle = NI.mute; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(PLATE_MARK, W / 2, pad + gridH + bottomH + footH / 2);
+    return c;
+  }
   async function buildPlateCanvas(it){
     await loadPlateFonts();
+    if(it.type === 'number'){
+      const mem = it.pkgId ? userListings.filter(x => x.pkgId === it.pkgId && x.type === 'number').sort((a, b) => String(a.id).localeCompare(String(b.id))) : [];
+      if(mem.length > 1) return buildNumbersCanvas(mem.map(m => ({value:m.value, ownPrice:m.ownPrice})), {multi:true, total:it.price});
+      return buildNumbersCanvas([{value:it.value}], {multi:false, total:it.price});
+    }
     if(it.type === 'plate' && window.SouqJordanPlate){   // plates: the approved Jordanian plate design, with the real code and number
       const pc = await window.SouqJordanPlate.canvas(it.code, it.number, 2400), pad = 80, out = document.createElement('canvas');
       out.width = pc.width + pad * 2; out.height = pc.height + pad * 2;

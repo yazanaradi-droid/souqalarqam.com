@@ -898,7 +898,7 @@
       first = lbl('sCode', 'search.lbl.code') + select('sCode', 'code', T('search.codeAll'), Array.from({length:99}, (_,i) => [String(i+1), String(i+1)])) +
               lbl('sDigits', 'search.lbl.digits') + select('sDigits', 'digits', T('search.digitsAll'), [1,2,3,4,5].map(n => [String(n), T('search.digits' + n)]));
     } else {
-      first = lbl('sPrefix', 'search.lbl.prefix') + select('sPrefix', 'prefix', T('search.prefixAll'), ['077','078','079'].map(x => [x, x]));
+      first = lbl('sPrefix', 'search.lbl.prefix') + select('sPrefix', 'prefix', T('search.prefixAll'), ['077','078','079','0722'].map(x => [x, x]));
     }
     const extraFilled = ['contains','max','min','starts','ends'].some(k => st[k]);
     const open = searchMoreOpen || extraFilled;
@@ -930,7 +930,7 @@
   function carrierOf(v){
     const d = String(v||'').replace(/[^0-9]/g,'');
     const m = d.startsWith('962') ? '0' + d.slice(3) : (d.startsWith('7') && d.length === 9 ? '0' + d : d);
-    return m.startsWith('077') ? 'orange' : m.startsWith('078') ? 'umniah' : m.startsWith('079') ? 'zain' : '';
+    return m.startsWith('077') ? 'orange' : m.startsWith('078') ? 'umniah' : (m.startsWith('079') || m.startsWith('0722')) ? 'zain' : '';
   }
   function carrierChip(v){
     const c = carrierOf(v); if(!c) return '';
@@ -1186,7 +1186,7 @@
     const checks = {
       upCode:  v => /^\d{1,2}$/.test(v) ? (+v>=1 && +v<=99) : /^[0-9XYZ]{1,2}$/.test(v),
       upNumber:v => /^[0-9XYZ]{1,5}$/.test(v),
-      upValue: v => /^07[789]\d{7}$/.test(v),
+      upValue: v => /^(07[789]\d{7}|0722\d{6})$/.test(v),
       upPrice: v => v === '' || (/^\d+(\.\d+)?$/.test(v) && +v>0)
     };
     let valid = true;

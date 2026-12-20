@@ -60,7 +60,7 @@
       const num = '<input class="ar-num" maxlength="5" autocomplete="off" dir="ltr" placeholder="' + escapeHtml(isAr() ? T('number') : 'Number') + '" style="' + IN + '">';
       cells = isAr() ? [num, code, price] : [code, num, price];
     } else {
-      const pre = '<select class="ar-pre" required dir="ltr" style="' + IN + '"><option value="" selected disabled>' + escapeHtml(T('prefix')) + '</option><option value="079">079</option><option value="078">078</option><option value="077">077</option></select>';
+      const pre = '<select class="ar-pre" required dir="ltr" style="' + IN + '"><option value="" selected disabled>' + escapeHtml(T('prefix')) + '</option><option value="079">079</option><option value="078">078</option><option value="077">077</option><option value="0722">0722</option></select>';
       const mob = '<input class="ar-mob" inputmode="text" maxlength="8" autocomplete="off" dir="ltr" placeholder="123 4567" style="' + IN + '">';
       cells = isAr() ? [mob, pre, price] : [pre, mob, price];
     }
@@ -120,13 +120,13 @@
     const t = e.target; if(!t.classList) return;
     if(t.classList.contains('ar-code') || t.classList.contains('ar-num')) t.value = latin(t.value).toUpperCase().replace(/[^0-9XYZ]/g, '');
     else if(t.classList.contains('ar-mob')){
-      const d = latin(t.value).toUpperCase().replace(/[^0-9XYZ]/g, '').slice(0, 7);
+      const pe = t.closest('.ar-row') && t.closest('.ar-row').querySelector('.ar-pre'); const d = latin(t.value).toUpperCase().replace(/[^0-9XYZ]/g, '').slice(0, pe && pe.value === '0722' ? 6 : 7);
       t.value = d.length > 3 ? d.slice(0,3) + ' ' + d.slice(3) : d;
     } else if(t.classList.contains('ar-price') || t.id === 'pkgPrice') t.value = latin(t.value).replace(/[,٬،\s]/g, '').replace(/٫/g, '.').replace(/[^0-9.]/g, '');
   });
   document.addEventListener('focusin', function(e){ const r = e.target.closest && e.target.closest('.ar-row'); if(r){ activeRow = r; updatePreview(); } });
   document.addEventListener('input', function(e){ if(e.target.closest && e.target.closest('.ar-row')){ activeRow = e.target.closest('.ar-row'); setTimeout(updatePreview, 0); } });
-  document.addEventListener('change', function(e){ if(e.target.closest && e.target.closest('.ar-row')) updatePreview(); });
+  document.addEventListener('change', function(e){ if(e.target.closest && e.target.closest('.ar-row')){ if(e.target.classList.contains('ar-pre')){ const mb = e.target.closest('.ar-row').querySelector('.ar-mob'); if(mb && e.target.value === '0722'){ const d = mb.value.replace(/\s/g,'').slice(0,6); mb.value = d.length > 3 ? d.slice(0,3) + ' ' + d.slice(3) : d; } } updatePreview(); } });
   document.addEventListener('click', function(e){
     const t = e.target.closest && e.target.closest('#addRowBtn, .ar-rm'); if(!t) return;
     if(t.id === 'addRowBtn'){ addRow(); }
@@ -146,7 +146,7 @@
     }
     const rest = r.querySelector('.ar-mob').value.toUpperCase().replace(/[^0-9XYZ]/g, ''), m = r.querySelector('.ar-pre').value + rest;
     if(!rest && !r.querySelector('.ar-pre').value && price === '') return {empty:true};
-    if(!/^07[789][0-9XYZ]{7}$/.test(m)) return null;
+    if(!/^(07[789][0-9XYZ]{7}|0722[0-9XYZ]{6})$/.test(m)) return null;
     return {p_type:'number', p_code:null, p_number:null, p_value:m, p_price:p};
   }
 

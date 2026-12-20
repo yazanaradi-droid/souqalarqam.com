@@ -43,7 +43,7 @@ function fmtMobile(v) { const d = String(v || '').toUpperCase().replace(/[^0-9XY
 function carrierOf(v) {
   const d = String(v || '').replace(/[^0-9]/g, '');
   const m = d.startsWith('962') ? '0' + d.slice(3) : (d.startsWith('7') && d.length === 9 ? '0' + d : d);
-  return m.startsWith('077') ? 'orange' : m.startsWith('078') ? 'umniah' : m.startsWith('079') ? 'zain' : '';
+  return m.startsWith('077') ? 'orange' : m.startsWith('078') ? 'umniah' : (m.startsWith('079') || m.startsWith('0722')) ? 'zain' : '';
 }
 const CARRIER_AR = { zain: 'زين', orange: 'أورانج', umniah: 'أمنية' };
 const label = (it) => it.type === 'plate' ? `${it.code} - ${it.number}` : fmtMobile(it.value);

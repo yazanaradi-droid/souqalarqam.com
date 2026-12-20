@@ -84,7 +84,7 @@
   function multiPreview(box){
     const clean = x => latin(x || '').replace(/[,\u066c\u060c\s]/g, '');
     const okP = x => x !== '' && !isNaN(+x) && +x > 0;
-    const money = x => Number(x).toLocaleString('en-US') + ' ' + (isAr() ? 'دينار أردني' : 'JOD');
+    const money = x => isAr() ? '\u2067' + Number(x).toLocaleString('en-US') + ' دينار\u2069' : Number(x).toLocaleString('en-US') + ' JOD';
     const contact = isAr() ? 'تواصل للسعر' : 'Contact for price';
     const rowsEl = [...document.querySelectorAll('.ar-row')];
     const items = rowsEl.map(r => {
@@ -112,7 +112,7 @@
     const r = (activeRow && document.body.contains(activeRow)) ? activeRow : document.querySelector('.ar-row'); if(!r) return;
     const val = c => { const e = r.querySelector('.' + c); return e ? e.value : ''; };
     const pr = val('ar-price');
-    const priceTxt = pr ? Number(pr).toLocaleString('en-US') + ' ' + (isAr() ? 'دينار' : 'JOD') : (isAr() ? 'تواصل للسعر' : 'Contact for price');
+    const priceTxt = pr ? (isAr() ? '\u2067' + Number(pr).toLocaleString('en-US') + ' دينار\u2069' : Number(pr).toLocaleString('en-US') + ' JOD') : (isAr() ? 'تواصل للسعر' : 'Contact for price');
     let body;
     if(type === 'plate'){
       const c = val('ar-code'), n = val('ar-num');

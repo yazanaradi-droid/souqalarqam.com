@@ -606,7 +606,7 @@
     const n = parseFloat(p); const ar = currentLang === 'ar';
     if(p === '' || p == null || isNaN(n)) return translations['price.contact'][currentLang];
     const num = n.toLocaleString('en-US', {minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2});
-    return ar ? num + ' دينار أردني' : num + ' JOD';
+    return ar ? '\u2067' + num + ' دينار\u2069' : num + ' JOD';
   }
   function niRound(g, x, y, w, h, r){ g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
   function niLogo(c){
@@ -917,12 +917,12 @@
     if(it.price === '' || it.price == null || isNaN(parseFloat(it.price))) return translations['price.contact'][currentLang];
     return detailPriceText(it);
   }
-  /* detail page price: thousands separators, decimals only when needed: "JOD 10,100.12" / "JOD 10,000" / "د.ا. 114,000" */
+  /* detail page price: thousands separators, decimals only when needed: "JOD 10,100.12" / "JOD 10,000" / "114,000 دينار" */
   function detailPriceText(it){
     const n = parseFloat(it.price);
     if(it.price === '' || it.price == null || isNaN(n)) return translations['price.contact'][currentLang];
     const num = n.toLocaleString('en-US', {minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2});
-    return currentLang === 'ar' ? 'د.ا. <bdi dir="ltr">' + num + '</bdi>' : 'JOD ' + num;
+    return currentLang === 'ar' ? '<bdi dir="rtl"><bdi dir="ltr">' + num + '</bdi> دينار</bdi>' : 'JOD ' + num;
   }
   function creditsFor(item, c){
     const num = String(item.type === 'plate' ? item.number : item.value).toUpperCase().replace(/[^0-9XYZ]/g,'');

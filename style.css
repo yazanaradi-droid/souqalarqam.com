@@ -1379,3 +1379,10 @@ html[dir="rtl"] .page-hero h1{font-size:clamp(2.2rem,4.2vw,3.3rem);}
 /* 4 operator codes in a 2x2 grid */
 .cat-visual-4{display:grid !important; grid-template-columns:repeat(2,auto); justify-content:center; align-content:center; gap:10px 12px;}
 .cat-visual-4 .cat-phone{font-size:1.6rem; padding:7px 16px; text-align:center;}
+
+/* phone numbers inside narrow cards (similar ads, 3-up grids): keep the whole number inside its box */
+.listing-card{container-type:inline-size;}
+@container (max-width:300px){
+  .listing-card .num-icon{display:none;}
+  .listing-card .row .value{font-size:min(1.3rem, calc((100cqw - 26px) / 8.6)); letter-spacing:.05em; word-spacing:.1em; padding:8px 8px;}
+}

@@ -1124,6 +1124,7 @@
   let bundleType = 'plate';
   function setBundleType(t){
     bundleType = t;
+    const ab = document.getElementById('bundleAddBtn'); if(ab) ab.href = 'add.html?type=' + t + '&mode=multi' + (currentLang === 'ar' ? '&lang=ar' : '');
     document.querySelectorAll('#bundleTabs .catalog-tab').forEach(b => b.classList.toggle('active', b.dataset.bt === t));
     renderListings();
   }
@@ -1131,6 +1132,7 @@
     const grid = document.getElementById('listingsGrid');
     if(!grid) return; // homepage has no listing grid
     const empty = document.getElementById('listingsEmpty');
+    const ab2 = document.getElementById('bundleAddBtn'); if(ab2) ab2.href = 'add.html?type=' + bundleType + '&mode=multi' + (currentLang === 'ar' ? '&lang=ar' : '');
     if(!listingsReady){   // neutral loading state: nothing clickable until the real listings arrive
       const bar0 = document.getElementById('resultsBar'); if(bar0) bar0.style.display = 'none';
       empty.style.display = 'none';

@@ -1,4 +1,4 @@
-name: Update sitemap
+name: Update listings and sitemap
 on:
   schedule:
     - cron: '23 */6 * * *'   # every 6 hours
@@ -14,17 +14,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Rebuild sitemap.xml from the public feed
-        run: node tools/gen-sitemap.mjs
-      - name: Commit and publish only if it changed
+      - name: Rebuild listings/*.html, the category link lists and sitemap.xml from the public feed
+        run: node tools/gen-listings.mjs
+      - name: Commit and publish only if something changed
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet -- sitemap.xml; then echo "sitemap unchanged"; exit 0; fi
+          git add -A -- listings sitemap.xml plates.html numbers.html bundles.html
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add sitemap.xml
-          git commit -m "Update sitemap"
+          git commit -m "Update listings and sitemap"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
           gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || echo "pages build request skipped"

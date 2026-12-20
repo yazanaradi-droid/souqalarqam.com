@@ -1628,14 +1628,21 @@
   function setMeta(sel, attr, val){ let m = document.querySelector(sel); if(!m){ m = document.createElement('meta'); const k = sel.match(/\[(name|property)="([^"]+)"\]/); m.setAttribute(k[1], k[2]); document.head.appendChild(m); } m.setAttribute(attr, val); }
   function applyListingSeo(it, label){
     const ar = currentLang === 'ar';
-    const kind = it.type === 'plate' ? (ar ? 'لوحة سيارة' : 'License plate') : (ar ? 'رقم هاتف مميز' : 'VIP phone number');
+    const cr = it.type === 'plate' ? '' : carrierOf(it.value);
+    const CR = {zain:['زين','Zain'], orange:['أورانج','Orange'], umniah:['أمنية','Umniah']}[cr];
+    const kind = it.type === 'plate' ? (ar ? 'لوحة سيارة' : 'License plate') : (CR ? (ar ? 'رقم ' + CR[0] + ' مميز' : CR[1] + ' VIP number') : (ar ? 'رقم هاتف مميز' : 'VIP phone number'));
     const priceN = parseFloat(it.price);
     const hasPrice = !isNaN(priceN) && priceN > 0;
     const priceTxt = hasPrice ? (ar ? ' بسعر ' + priceN.toLocaleString('en-US') + ' دينار أردني' : ' for ' + priceN.toLocaleString('en-US') + ' JOD') : '';
     const title = kind + ' ' + label + (ar ? ' للبيع في الأردن' : ' for sale in Jordan') + ' | ' + (ar ? 'سوق الأرقام' : 'Souq Al Arqam');
     const desc = kind + ' ' + label + (ar ? ' للبيع' : ' for sale') + priceTxt + (ar ? '. تواصل مباشرة مع البائع على سوق الأرقام.' : '. Contact the seller directly on Souq Al Arqam.');
     document.title = title; window.__dynTitle = true;
-    const url = 'https://souqalarqam.com/listing.html?id=' + encodeURIComponent(it.id);
+    /* the crawlable copy is listings/<id>.html (tools/gen-listings.mjs, every 6 h). Point to it from the static page itself,
+       and from listing.html once the ad is old enough to have been generated; a brand-new ad keeps its own URL meanwhile */
+    const ageH = (Date.now() - new Date(it.created || 0).getTime()) / 36e5;
+    const url = (window.LISTING_ID || (!it.seed && !it.sold && ageH > 12))
+      ? 'https://souqalarqam.com/listings/' + encodeURIComponent(String(it.id).toLowerCase()) + '.html'
+      : 'https://souqalarqam.com/listing.html?id=' + encodeURIComponent(it.id);
     setMeta('meta[name="description"]', 'content', desc);
     setMeta('meta[property="og:title"]', 'content', title);
     setMeta('meta[property="og:description"]', 'content', desc);
@@ -1654,7 +1661,7 @@
   async function initListingPage(){
     const root = document.getElementById('listingDetail');
     if(!root) return;
-    const id = new URLSearchParams(window.location.search).get('id') || '';
+    const id = new URLSearchParams(window.location.search).get('id') || window.LISTING_ID || '';   // static pages (listings/<id>.html) carry their id
     detailState = 'loading';
     if(id.startsWith('seed-')){
       detailItem = seedListings.find(x=>x.id===id) || null;
@@ -1671,7 +1678,7 @@
           detailState = 'ok';
         } else detailState = 'missing';
       }catch(err){ console.warn(err); detailState = 'error'; }
-    } else detailState = 'missing';
+    } else detailState = (!sb && /^[0-9a-f-]{36}$/i.test(id)) ? 'error' : 'missing';   // no database client (blocked script): cannot tell, so not 'missing'
     detailFeat = null;
     if(sb && detailState === 'ok' && !id.startsWith('seed-')){
       try{
@@ -1692,8 +1699,10 @@
     const body = document.getElementById('detailBody');
     if(detailState !== 'ok'){
       body.style.display = 'none'; msg.style.display = 'block';
+      /* a static page (listings/<id>.html) keeps its pre-rendered summary while loading or if the database is unreachable */
+      if(window.LISTING_ID && detailState !== 'missing'){ msg.style.display = 'block'; return; }
       msg.textContent = T(detailState === 'loading' ? 'detail.loading' : (detailState === 'error' ? 'auth.genericErr' : 'detail.notFound'));
-      if(detailState === 'missing' || detailState === 'error') setMeta('meta[name="robots"]', 'content', 'noindex');   // no soft-404s for unknown or removed ids
+      if(detailState === 'missing') setMeta('meta[name="robots"]', 'content', 'noindex');   // no soft-404s for unknown or removed ids (a failed load is temporary: no noindex)
       return;
     }
     msg.style.display = 'none'; body.style.display = 'block';

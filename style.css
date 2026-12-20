@@ -1366,3 +1366,12 @@ html[dir="rtl"] .page-hero h1{font-size:clamp(2.2rem,4.2vw,3.3rem);}
 
 /* SEO: descriptive line inside the homepage H1 */
 .hero-kw{display:block;font-size:.38em;font-weight:600;letter-spacing:0;margin-top:.6em;opacity:.85}
+
+/* static, crawlable listing content (tools/gen-listings.mjs) */
+.static-listings{padding:24px 0 8px}
+.static-listings h2{font-size:1.15rem;margin:0 0 10px}
+.static-listings ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 18px}
+.static-listings li{line-height:1.9;color:var(--muted)}
+.static-listings a{color:var(--text);font-weight:600}
+.listing-static p{line-height:1.8;color:var(--muted);max-width:760px}
+.listing-static .detail-number{font-size:2rem;font-weight:800;letter-spacing:.06em;text-align:center;padding:18px 0}

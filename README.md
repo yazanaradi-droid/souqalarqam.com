@@ -66,3 +66,13 @@ What it enforces (server side, in the database):
 - Free Supabase limits (approx.): 500 MB database, 5 GB egress/month, ~50k monthly active users, project pauses after ~1 week of inactivity.
 - `.github/workflows/keepalive.yml` pings the database every 2 days and opens a GitHub issue ("Scaling reminder") once the site reaches 2,000 listings.
 - Next step when traffic grows: Supabase Pro (~$25/mo).
+
+## Crawlable listing pages (SEO)
+
+`tools/gen-listings.mjs` runs every 6 hours (`.github/workflows/sitemap.yml`, or run it by hand from the Actions tab). From the public feed it writes:
+
+- `listings/<id>.html`: one static page per active ad (title, description, canonical, Product JSON-LD and a visible summary), built from `listing.html`. Pages of sold or removed ads are deleted.
+- The `STATIC-LISTINGS` block in `plates.html`, `numbers.html` and `bundles.html`: plain links to every active ad.
+- `sitemap.xml`.
+
+Do not edit those files or that block by hand; change `listing.html` or the tool instead. The mobile app build strips the block.

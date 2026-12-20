@@ -22,13 +22,51 @@
   }
   async function render(target,record,options={}){
     const t=TEMPLATES.find(t=>t.id===record.template_id),config=record.config_snapshot;if(!t||!Core.validConfig(config)||(!Core.code(record.plate_code)&&!(options.preview&&record.plate_code===''))||(!Core.number(record.plate_number)&&!(options.preview&&record.plate_number==='')))throw Error('INVALID_DESIGN');
-    const photoFile=config.asset_file||t.file;if(!/^[a-z0-9-]+\.webp$/.test(photoFile))throw Error('INVALID_ASSET');await document.fonts.ready;const [photo,plate]=await Promise.all([load(photoFile),makePlate(record.plate_code,record.plate_number,config)]),c=target.getContext('2d'),size=options.size||1254;target.width=target.height=size;c.save();c.scale(size/1254,size/1254);c.drawImage(photo,0,0,1254,1254);
+    const photoFile=config.asset_file||t.file;if(!/^[a-z0-9-]+\.webp$/.test(photoFile))throw Error('INVALID_ASSET');await document.fonts.ready;const [photo,plate]=await Promise.all([load(photoFile),makePlate(record.plate_code,record.plate_number,config)]),c=target.getContext('2d'),size=options.size||(options.admin?1254:1080);
+    const tall=!options.admin;
+    target.width=size;target.height=tall?Math.round(size*1.25):size;
+    c.save();c.scale(size/1254,size/1254);c.fillStyle='#080f1a';c.fillRect(0,0,1254,2000);
+    
+    c.drawImage(photo,0,0,1254,1254);
     const warped=warpedPlate(plate,config.corners);c.shadowColor='#0006';c.shadowBlur=1;c.shadowOffsetY=.7;c.drawImage(warped.image,warped.left,warped.top,warped.w,warped.h);c.shadowBlur=0;c.shadowOffsetY=0;
-    {const q=config.corners,bl=q[3],br=q[2],pw=Math.hypot(br[0]-bl[0],br[1]-bl[1]),fs=Math.max(8,Math.round(pw*.034));c.save();c.translate(bl[0]+pw*.02,bl[1]);c.rotate(Math.atan2(br[1]-bl[1],br[0]-bl[0]));c.textAlign='left';c.textBaseline='top';c.direction='ltr';c.font='700 '+fs+'px Cairo,Arial';c.lineJoin='round';c.lineWidth=Math.max(1.2,fs*.14);c.strokeStyle='rgba(0,0,0,.65)';c.fillStyle='rgba(255,255,255,.92)';c.strokeText('souqalarqam.com',0,fs*.12);c.fillText('souqalarqam.com',0,fs*.12);c.restore();}
-    c.fillStyle='rgba(8,17,34,.76)';c.fillRect(0,100,1254,184);c.fillStyle='#fff';c.textAlign='left';c.direction='ltr';c.font='700 29px Cairo,Arial';
-    c.font='700 32px Cairo,Arial';c.direction='ltr';c.textAlign='left';c.fillText(record.seller_name||'',42,160,560);c.font='28px Arial';c.fillText(record.seller_phone||'',42,205,560);c.font='19px Arial';c.fillStyle='#dce3f3';c.fillText('souqalarqam.com',42,244);
-    c.drawImage(plate,770,118,444,98);if(record.price!==null&&record.price!==undefined&&record.price!==''){c.textAlign='center';c.fillStyle='#ff737c';c.font='700 34px Arial';c.fillText('JOD '+new Intl.NumberFormat('en',{maximumFractionDigits:2}).format(record.price),992,262,440);}else{c.textAlign='center';c.fillStyle='#dce3f3';c.direction='rtl';c.font='700 26px Cairo,Arial';c.fillText('تواصل للسعر',992,245,440);c.direction='ltr';c.font='20px Arial';c.fillText('Contact for price',992,269,440);}
+    {const q=config.corners,bl=q[3],br=q[2],pw=Math.hypot(br[0]-bl[0],br[1]-bl[1]),fs=Math.max(8,Math.round(pw*.034));c.save();c.translate(bl[0]+pw*.02,bl[1]);c.rotate(Math.atan2(br[1]-bl[1],br[0]-bl[0]));c.textAlign='left';c.textBaseline='top';c.direction='ltr';c.font='700 '+fs+'px Cairo,Arial';c.lineJoin='round';c.lineWidth=Math.max(1.2,fs*.14);c.strokeStyle='rgba(0,0,0,.65)';c.fillStyle='#ffffff';c.strokeText('souqalarqam.com',0,fs*.12);c.fillText('souqalarqam.com',0,fs*.12);c.restore();}
+    if(!tall){c.restore();return target}
+    
+    const accent='#bcd1ff',white='#ffffff',ink='#ffffff';
+    function fade(y,h,a,b){let g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,a);g.addColorStop(1,b);c.fillStyle=g;c.fillRect(0,y,1254,h)}
+    fade(0,147,'#0b1526','#172840');fade(146,265,'#172840','rgba(20,32,50,0)');fade(1114,140,'rgba(8,15,26,0)','#080f1a');
+    function label(s,y,size,color,max=1080,rtl=true,x=627){
+      c.direction=rtl?'rtl':'ltr';c.textAlign='center';c.textBaseline='alphabetic';c.fillStyle=color;
+      do{c.font='700 '+size--+'px Cairo,Arial,sans-serif'}while(c.measureText(s).width>max&&size>16);
+      const m=c.measureText(s);c.fillText(s,x,y+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2,max)
+    }
+    const logo=await load('brand.png'),lc=canvas(310,141),l=lc.getContext('2d');l.drawImage(logo,0,0,310,141);l.globalCompositeOperation='source-in';l.fillStyle=white;l.fillRect(0,0,310,141);c.drawImage(lc,500,10,254,115);
+    for(const x of [165,828]){c.fillStyle=accent;c.fillRect(x,67,261,2)}
+    c.save();c.shadowBlur=30;c.shadowColor='#0009';c.shadowOffsetY=10;c.drawImage(plate,236,136,782,173);c.restore();
+    let seed=81;function rand(){seed=seed*16807%2147483647;return seed/2147483647}
+    c.save();c.translate(627,1270);c.scale(1.13,.62);c.rotate(-.025);
+    c.fillStyle='#3B5BDB';
+    for(let i=-92;i<92;i++){let x=-390+rand()*54-i*.25;c.globalAlpha=Math.abs(i)>85?rand()*.65:1;c.fillRect(x,i,720+rand()*68,2.5);c.fillRect(x-rand()*60,i,rand()*54,1.5)}
+    c.restore();
+    const priced=record.price!=null&&record.price!=='';
+    if(priced){const amount=new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(record.price);c.font='700 89px Cairo,Arial,sans-serif';const w=Math.min(456,c.measureText(amount).width);label(amount,1270,89,white,456,false,763);label('دينار أردني',1270,46,white,240,true,611-w/2)}
+    else label('تواصل للسعر',1270,60,ink,600);
+    c.fillStyle='#09182f';c.strokeStyle='#abc6ff';c.lineWidth=4;c.beginPath();c.roundRect(165,1355,924,122,61);c.fill();c.stroke();
+    c.fillStyle='#8fa9e8';c.fillRect(323,1377,3,78);
+    c.save();c.translate(248,1416);c.scale(4,4);c.translate(-12,-12);
+    c.strokeStyle=white;c.lineWidth=1.65;c.lineJoin='round';c.beginPath();c.arc(12,11.7,9.8,2.61,2.12+Math.PI*2);c.lineTo(2,22);c.closePath();c.stroke();
+    c.fillStyle=white;c.beginPath();c.moveTo(8,6.5);c.bezierCurveTo(4,9,9,16,14.7,17.2);c.bezierCurveTo(16.4,17.6,18.1,16.2,17.9,14.5);c.lineTo(14.6,12.9);c.lineTo(13.1,14.5);c.quadraticCurveTo(10.4,13.2,9.5,10.9);c.lineTo(10.7,9.6);c.lineTo(9.4,6.5);c.fill();c.restore();
+    label(record.seller_phone||'',1416,74,white,678,false,693);
+    label('souqalarqam.com',1521,40,white,700,false);
     c.restore();return target;
   }
-  window.SouqPlateRenderer={render,makePlate,load};
+  function contact(el,phone){
+    const parent=el.parentElement;
+    parent.querySelector('.souq-wa')?.remove();
+    let n=Core.normalize(phone).replace(/[+() .-]/g,'').replace(/^00/,'').replace(/^07(?=\d{8}$)/,'9627');
+    if(!/^[1-9]\d{7,14}$/.test(n))return;
+    const a=document.createElement('a');a.href='https://wa.me/'+n;a.target='_blank';a.rel='noopener noreferrer';a.className='souq-wa';a.setAttribute('aria-label','واتساب '+phone);
+    a.style.cssText='position:absolute;left:13.16%;top:86.44%;width:73.68%;height:7.78%;border-radius:100px;z-index:2';parent.appendChild(a)
+  }
+  window.SouqPlateRenderer={render,makePlate,load,contact};
 })();

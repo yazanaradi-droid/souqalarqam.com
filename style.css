@@ -1413,7 +1413,7 @@ html[dir="rtl"] .page-hero h1{font-size:clamp(2.2rem,4.2vw,3.3rem);}
 .pkg-ngrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px 16px;}
 .pkg-ncell{display:flex; flex-direction:column; align-items:center; gap:4px; min-width:0; text-decoration:none; color:inherit;}
 .pkg-ncell .pkg-cellprice{font-size:.9rem;}
-.pkg-price-bottom{text-align:center; margin-top:14px; padding-top:12px; border-top:1px dashed var(--line); font-size:1.5rem;}
+.pkg-price-bottom{text-align:center; margin-top:14px; padding-top:12px; font-size:1.5rem;}
 .pkg-grid:has(.pkg-ncell){grid-template-columns:repeat(auto-fit,minmax(210px,1fr));}
 .pkg-card-num .pkg-frame{padding:16px 14px;}
 
@@ -1434,5 +1434,5 @@ html[dir="rtl"] .page-hero h1{font-size:clamp(2.2rem,4.2vw,3.3rem);}
 .pkg-card .op-logo{width:min(36px, calc(var(--item) - var(--pp))); height:min(36px, calc(var(--item) - var(--pp)));}
 .pkg-card .op-logo.nologo{height:auto; width:46px;}
 .pkg-card .pkg-cellprice{height:var(--pp); line-height:var(--pp); font-size:.82rem; white-space:nowrap; overflow:hidden;}
-.pkg-card .pkg-price-bottom{margin:0; padding:0; height:var(--bb); display:flex; align-items:center; justify-content:center; font-size:1.25rem; border-top:1px dashed var(--line);}
+.pkg-card .pkg-price-bottom{margin:0; padding:0; height:var(--bb); display:flex; align-items:center; justify-content:center; font-size:1.25rem;}
 .pkg-card .pkg-count{display:none;}

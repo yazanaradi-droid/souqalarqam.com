@@ -3,17 +3,17 @@
   const translations = {
     "nav.brand":{en:"Souq Al Arqam",ar:"سوق الأرقام"},
     "hero.eyebrowHome":{en:"Jordan's number marketplace",ar:"منصة أردنية للوحات السيارات والأرقام المميزة"},
-    "hero.titleHome":{en:'<span class="hl">Your number.</span><span class="hl accent">Your signature</span><span class="hl">on the road.</span>',ar:'<span class="hl">نمرتك</span><span class="hl accent">توقيعك</span><span class="hl">على الطريق</span>'},
+    "hero.titleHome":{en:"<span class=\"hl\">Your number.</span><span class=\"hl accent\">Your signature</span><span class=\"hl\">on the road.</span><span class=\"hero-kw\">Special license plates and VIP mobile numbers in Jordan</span>",ar:"<span class=\"hl\">نمرتك</span><span class=\"hl accent\">توقيعك</span><span class=\"hl\">على الطريق</span><span class=\"hero-kw\">لوحات وأرقام سيارات وأرقام موبايل مميزة في الأردن</span>"},
     "hero.leadHome":{en:"Buy and sell Jordanian license plates and VIP phone numbers from Zain, Orange and Umniah — safely, negotiating directly with the seller.",ar:"اشترِ وبِع لوحات السيارات الأردنية وأرقام الهواتف المميزة من زين وأورنج وأمنية، بأمان وتفاوض مباشر مع البائع."},
     "hero.browse":{en:"Browse car plates",ar:"تصفح لوحات السيارات"},
     "hero.listYours":{en:"List yours",ar:"أضف إعلانك"},
     "hero.featured":{en:"Featured plate",ar:"لوحة مميزة"},
     "page.plates.eyebrow":{en:"License Plates",ar:"لوحات السيارات"},
-    "page.plates.title":{en:"Browse license plates",ar:"تصفح لوحات السيارات"},
-    "page.plates.lead":{en:"All available Jordanian license plates, code and number, updated live as sellers list them.",ar:"جميع لوحات السيارات الأردنية المتاحة، بالرمز والرقم، تُحدَّث فوراً مع كل إعلان جديد."},
+    "page.plates.title":{en:"Special license plates for sale in Jordan",ar:"أرقام ولوحات سيارات مميزة للبيع"},
+    "page.plates.lead":{en:"Special Jordanian plates listed directly by sellers. Search by code and number; the list updates live with every new listing.",ar:"نمر سيارات أردنية مميزة من إعلانات البائعين مباشرة، ابحث بالرمز والرقم، وتُحدَّث القائمة فوراً مع كل إعلان جديد."},
     "page.numbers.eyebrow":{en:"Phone Numbers",ar:"أرقام الهواتف"},
-    "page.numbers.title":{en:"Browse phone numbers",ar:"تصفح أرقام الهواتف"},
-    "page.numbers.lead":{en:"VIP and standard phone numbers from every Jordanian carrier, listed by sellers.",ar:"أرقام هواتف مميزة وعادية من جميع شركات الاتصالات الأردنية، من إعلانات البائعين."},
+    "page.numbers.title":{en:"VIP mobile numbers for sale in Jordan",ar:"أرقام موبايل مميزة للبيع"},
+    "page.numbers.lead":{en:"Special Zain, Orange and Umniah numbers listed directly by owners and dealers.",ar:"أرقام هواتف مميزة من زين وأورانج وأمنية، يعرضها أصحابها والتجار مباشرة."},
     "page.uploadCta.plate":{en:"+ List a plate",ar:"+ أضف لوحة"},
     "page.uploadCta.number":{en:"+ List a number",ar:"+ أضف رقم"},
     "filter.placeholder.plate":{en:"Filter by code or number...",ar:"تصفية بالرمز أو الرقم..."},
@@ -87,8 +87,8 @@
     "nav.bundles":{en:"Packages ▾",ar:"الباقات ▾"},
     "nav.bundles.all":{en:"See Packages (All)",ar:"عرض الباقات (الكل)"},
     "page.bundles.eyebrow":{en:"Packages",ar:"الباقات"},
-    "page.bundles.title":{en:"Packages",ar:"الباقات"},
-    "page.bundles.lead":{en:"Several plates or numbers sold together under one price.",ar:"عدة لوحات أو أرقام تُباع معًا بسعر واحد."},
+    "page.bundles.title":{en:"Plate & number bundles",ar:"باقات لوحات وأرقام مميزة"},
+    "page.bundles.lead":{en:"Several special license plates or mobile numbers sold together under one price.",ar:"عدة لوحات سيارات أو أرقام موبايل مميزة تُباع معاً بسعر واحد."},
     "feature.plates.title":{en:"License Plates",ar:"لوحات السيارات"},
     "feature.plates.desc":{en:"Jordanian license plates, all codes and numbers.",ar:"لوحات سيارات أردنية، كل الرموز والأرقام."},
     "feature.plates.count":{en:"90,000+ listings",ar:"+90,000 إعلان"},
@@ -113,9 +113,10 @@
     "links.snd.desc":{en:"The official portal for e-government services in Jordan.",ar:"البوابة الرسمية للخدمات الحكومية الإلكترونية في الأردن."},
     "links.visit":{en:"Visit the website →",ar:"زيارة الموقع ←"},
 
-    "seo.home.t":{en:"Jordan's marketplace for distinguished plates and VIP phone numbers",ar:"سوق لوحات السيارات وأرقام الهواتف المميزة في الأردن"},
-    "seo.home.p":{en:"Souq Al Arqam is a Jordanian marketplace for buying and selling distinguished vehicle plates and VIP phone numbers from Zain, Orange and Umniah. Browse listings, filter by code, number or price, and contact the owner or dealer directly, with no middlemen.",ar:"سوق الأرقام منصة أردنية متخصصة في بيع وشراء لوحات المركبات المميزة وأرقام الهواتف المميزة من زين وأورانج وأمنية. تصفّح الإعلانات وفلتر بالرمز أو الرقم أو السعر، وتواصل مع المالك أو التاجر مباشرة دون وسطاء."},
-    "seo.home.q1":{en:"How do I find a distinguished license plate?",ar:"كيف أبحث عن لوحة سيارة مميزة؟"},
+    "seo.home.t":{en:"Jordan's marketplace for special car numbers and VIP mobile numbers",ar:"سوق أرقام السيارات وأرقام الموبايل المميزة في الأردن"},
+    "seo.home.p":{en:"Souq Al Arqam is a Jordanian marketplace for buying and selling special license plates and VIP phone numbers. Here you find quad, five-digit and repeating car numbers, and special Zain, Orange and Umniah mobile numbers, listed directly by owners and dealers.",ar:"سوق الأرقام منصة أردنية متخصصة في بيع وشراء لوحات السيارات المميزة وأرقام الهواتف المميزة. تجد هنا نمر سيارات رباعية وخماسية ومكررة، وأرقام موبايل مميزة من زين وأورانج وأمنية، يعرضها أصحابها والتجار مباشرة."},
+    "seo.home.p2":{en:"Browse <a href=\"plates.html\">car numbers and plates</a> or <a href=\"numbers.html\">VIP mobile numbers</a> without registering, and filter by code, number or price. When you find the right one, log in to see the contact details and talk to the seller by call or WhatsApp. Selling? List a plate or number in minutes, or offer several together in <a href=\"bundles.html\">a bundle</a>, and try any number on your car with <a href=\"plate-designer.html\">the plate designer</a>.",ar:"تصفّح <a href=\"plates.html\">أرقام ولوحات السيارات</a> أو <a href=\"numbers.html\">أرقام الموبايل المميزة</a> بدون تسجيل، وفلتر بالرمز أو الرقم أو السعر. وعندما تجد ما يناسبك، سجّل الدخول لعرض بيانات التواصل وتحدّث مع البائع بالاتصال أو واتساب. تريد بيع رقمك؟ أضف لوحة أو رقماً خلال دقائق، أو اعرض عدة أرقام معاً في <a href=\"bundles.html\">باقة واحدة</a>، وجرّب شكل أي رقم على سيارتك من خلال أداة <a href=\"plate-designer.html\">ارسم لوحة سيارة</a>."},
+    "seo.home.q1":{en:"How do I find a special car number or plate?",ar:"كيف أبحث عن رقم سيارة أو لوحة مميزة؟"},
     "seo.home.a1":{en:"Open the license plates page and use the filters to choose the code, number and price. The matching available plates are shown.",ar:"افتح صفحة لوحات السيارات واستخدم الفلاتر لاختيار الرمز والرقم والسعر، فتظهر لك اللوحات المتاحة المطابقة."},
     "seo.home.q2":{en:"Which mobile carriers have VIP numbers?",ar:"ما شركات الاتصالات التي تتوفر لها أرقام مميزة؟"},
     "seo.home.a2":{en:"VIP numbers are listed for Zain, Orange and Umniah, and you can narrow the results with the filters on the phone numbers page.",ar:"تتوفر أرقام مميزة لشركات زين وأورانج وأمنية، ويمكنك تضييق النتائج بالفلاتر من صفحة أرقام الهواتف."},
@@ -127,24 +128,27 @@
     "seo.home.a5":{en:"Yes. On the «Draw a car plate» page enter the code and number, choose a car, then download the design.",ar:"نعم، من صفحة «ارسم لوحة سيارة» اكتب الرمز والرقم، واختر السيارة، ثم حمّل التصميم."},
     "seo.home.q6":{en:"What should I check before buying?",ar:"ما الذي أتحقق منه قبل الشراء؟"},
     "seo.home.a6":{en:"Meet the seller in person, do not transfer money to their bank account in advance, and verify ownership and the transfer procedure with the competent official authority before paying.",ar:"قابل البائع شخصياً ولا تحوّل أي مبلغ إلى حسابه البنكي مسبقاً، وتحقق من الملكية ومن إجراءات نقل الملكية لدى الجهات الرسمية المختصة قبل الدفع."},
-    "seo.plates.t":{en:"Distinguished license plates for sale in Jordan",ar:"لوحات سيارات مميزة للبيع في الأردن"},
-    "seo.plates.p":{en:"This page shows Jordanian license plates available from sellers' listings. Search by code and number. Each plate is shown as a clear image and you contact the seller directly, with no middlemen.",ar:"تعرض هذه الصفحة لوحات السيارات الأردنية المتاحة من إعلانات البائعين، ويمكنك البحث بالرمز والرقم. تُظهر كل لوحة بصورة واضحة، وتتواصل مع البائع مباشرة دون وسطاء."},
+    "seo.plates.t":{en:"Special car numbers for sale in Jordan",ar:"أرقام سيارات مميزة للبيع في الأردن"},
+    "seo.plates.p":{en:"Looking for a special number for your car? On Souq Al Arqam you find Jordanian license plates listed directly by their owners, from quad and five-digit numbers to repeating, sequential and single-digit numbers. Every listing shows the plate as it really looks, with its code and number, so you know exactly what you are buying.",ar:"تبحث عن نمرة مميزة لسيارتك؟ في سوق الأرقام تجد لوحات سيارات أردنية يعرضها أصحابها مباشرة، من الأرقام الرباعية والخماسية إلى الأرقام المكررة والمتسلسلة وأرقام الخانة الواحدة. كل إعلان يعرض اللوحة بشكلها الحقيقي مع الرمز والرقم، لتعرف بالضبط ما الذي تشتريه."},
+    "seo.plates.p2":{en:"Pick the code and number in the filters at the top to narrow the results, and browse without registering. When you find the right number, log in to see the contact details and talk to the seller by call or WhatsApp; you negotiate the price directly, with no middlemen. Have a special car number to sell? Add your listing in minutes, or offer several plates together in <a href=\"bundles.html\">one bundle</a>.",ar:"اختر الرمز والرقم من الفلاتر أعلى الصفحة لتضييق النتائج، وتصفّح بدون تسجيل. وعندما تجد الرقم المناسب، سجّل الدخول لعرض بيانات التواصل وتحدّث مع البائع بالاتصال أو واتساب، والتفاوض على السعر يكون بينكما مباشرة دون وسطاء. عندك رقم سيارة مميز وتريد بيعه؟ أضف إعلانك خلال دقائق، أو اعرض عدة لوحات معاً في <a href=\"bundles.html\">باقة واحدة</a>."},
     "seo.plates.q1":{en:"How do I search for a plate by code and number?",ar:"كيف أبحث عن لوحة بالرمز والرقم؟"},
     "seo.plates.a1":{en:"Use the filters at the top of the page to choose the code and number and narrow the results; the matching plates appear.",ar:"استخدم الفلاتر أعلى الصفحة لاختيار الرمز والرقم وتضييق النتائج، فتظهر اللوحات المطابقة."},
     "seo.plates.q2":{en:"How do I contact the plate owner?",ar:"كيف أتواصل مع صاحب اللوحة؟"},
     "seo.plates.a2":{en:"Open the listing and log in to see the contact details, then contact the seller by call or WhatsApp.",ar:"افتح الإعلان وسجّل الدخول لعرض بيانات التواصل، ثم تواصل مع البائع بالاتصال أو واتساب."},
-    "seo.plates.q3":{en:"What should I check before buying a plate?",ar:"ما الذي أتحقق منه قبل شراء لوحة؟"},
+    "seo.plates.q3":{en:"What should I check before buying a car number?",ar:"ما الذي أتحقق منه قبل شراء رقم سيارة؟"},
     "seo.plates.a3":{en:"Meet the seller in person, do not transfer any money in advance, and verify the plate's ownership and the transfer procedure with the competent official authority before paying.",ar:"قابل البائع شخصياً، ولا تحوّل أي مبلغ مسبقاً، وتحقق من ملكية اللوحة وإجراءات نقل الملكية لدى الجهات الرسمية المختصة قبل الدفع."},
-    "seo.numbers.t":{en:"VIP phone numbers for sale in Jordan",ar:"أرقام هواتف مميزة للبيع في الأردن"},
-    "seo.numbers.p":{en:"This page shows VIP phone numbers from Zain, Orange and Umniah, from sellers' listings. Use the filters to narrow the results and contact the owner or dealer directly.",ar:"تعرض هذه الصفحة أرقام الهواتف المميزة من زين وأورانج وأمنية، من إعلانات البائعين. استخدم الفلاتر لتضييق النتائج، وتواصل مع المالك أو التاجر مباشرة."},
+    "seo.numbers.t":{en:"Special Zain, Orange and Umniah numbers",ar:"أرقام هواتف مميزة من زين وأورانج وأمنية"},
+    "seo.numbers.p":{en:"A special mobile number is easy for your customers and friends to remember. On Souq Al Arqam you find special numbers on Zain (079), Orange (077) and Umniah (078), from repeating and sequential numbers to easy-to-remember numbers for business or personal use, all listed directly by their owners or dealers.",ar:"رقم موبايل مميز يسهل على عملائك وأصدقائك حفظه. في سوق الأرقام تجد أرقاماً مميزة على شبكات زين (079) وأورانج (077) وأمنية (078)، من أرقام مكررة ومتسلسلة إلى أرقام سهلة الحفظ تناسب الأعمال والاستخدام الشخصي، وكلها من إعلانات أصحابها أو التجار مباشرة."},
+    "seo.numbers.p2":{en:"Choose the number prefix and use the filter options to reach the number you want quickly, without registering. Once you pick a number, log in to see the contact details and talk to the seller by call or WhatsApp. Selling a special number? Add it now, or offer a set of numbers together in <a href=\"bundles.html\">a bundle</a>.",ar:"اختر بادئة الرقم واستخدم خيارات الفلترة لتصل إلى الرقم الذي تريده بسرعة، دون الحاجة إلى تسجيل. وعند اختيار الرقم، سجّل الدخول لعرض بيانات التواصل وتحدّث مع البائع بالاتصال أو واتساب. تبيع رقماً مميزاً؟ أضف رقمك الآن، أو اعرض مجموعة أرقام معاً في <a href=\"bundles.html\">باقة</a>."},
     "seo.numbers.q1":{en:"How do I find a VIP number?",ar:"كيف أبحث عن رقم مميز؟"},
-    "seo.numbers.a1":{en:"Use the filters at the top of the page, such as the number prefix and the extra filter options, to narrow the results.",ar:"استخدم الفلاتر أعلى الصفحة، مثل بادئة الرقم وخيارات التصفية الإضافية، لتضييق النتائج."},
+    "seo.numbers.a1":{en:"Choose the network prefix (079, 078 or 077) and use the extra filter options to narrow the results.",ar:"اختر بادئة الشبكة (079 أو 078 أو 077) واستخدم خيارات الفلترة الإضافية لتضييق النتائج."},
     "seo.numbers.q2":{en:"How do I contact the number's owner?",ar:"كيف أتواصل مع صاحب الرقم؟"},
     "seo.numbers.a2":{en:"Open the listing and log in to see the contact details, then talk to the seller by call or WhatsApp.",ar:"افتح الإعلان وسجّل الدخول لعرض بيانات التواصل، ثم تحدّث مع البائع بالاتصال أو واتساب."},
     "seo.numbers.q3":{en:"What should I check before buying a number?",ar:"ما الذي أتحقق منه قبل شراء رقم؟"},
     "seo.numbers.a3":{en:"Meet the seller in person, do not transfer any money in advance, and verify ownership and the number transfer procedure with the relevant carrier before paying.",ar:"قابل البائع شخصياً، ولا تحوّل أي مبلغ مسبقاً، وتحقق من الملكية ومن إجراءات نقل ملكية الرقم لدى شركة الاتصالات المعنية قبل الدفع."},
-    "seo.bundles.t":{en:"Bundles of distinguished plates and numbers for sale",ar:"باقات لوحات وأرقام مميزة للبيع"},
-    "seo.bundles.p":{en:"A bundle is a set of distinguished plates or phone numbers that a seller offers together at one price. Browse the available bundles and contact the seller directly.",ar:"الباقة مجموعة من لوحات السيارات أو أرقام الهواتف المميزة يعرضها البائع معاً بسعر واحد. تصفّح الباقات المتاحة وتواصل مع البائع مباشرة."},
+    "seo.bundles.t":{en:"Special number bundles for sale",ar:"باقات أرقام مميزة للبيع"},
+    "seo.bundles.p":{en:"A bundle is a set of special license plates or mobile numbers that a seller offers together at one price. It suits companies that want similar numbers for staff or a fleet, families looking for matching numbers, and dealers selling several numbers at once.",ar:"الباقة مجموعة من لوحات السيارات أو أرقام الموبايل المميزة يعرضها البائع معاً بسعر واحد. تناسب الشركات التي تريد أرقاماً متقاربة لموظفيها أو لأسطول سياراتها، والعائلات التي تبحث عن أرقام متشابهة، والتجار الذين يبيعون أكثر من رقم دفعة واحدة."},
+    "seo.bundles.p2":{en:"Choose between plate bundles and phone number bundles, and open a bundle to see every number it includes. Log in to see the seller's contact details. To browse single numbers, go to <a href=\"plates.html\">license plates</a> or <a href=\"numbers.html\">mobile numbers</a>.",ar:"اختر بين باقات لوحات السيارات وباقات أرقام الهاتف، وافتح الباقة لترى كل الأرقام التي تتضمنها. وللتواصل مع البائع، سجّل الدخول لعرض بيانات التواصل. ولتصفّح الأرقام المفردة، انتقل إلى <a href=\"plates.html\">لوحات السيارات</a> أو <a href=\"numbers.html\">أرقام الموبايل</a>."},
     "seo.bundles.q1":{en:"What is a bundle?",ar:"ما الباقة؟"},
     "seo.bundles.a1":{en:"A set of plates or numbers that a seller offers together at one price.",ar:"مجموعة من اللوحات أو الأرقام يعرضها البائع معاً بسعر واحد."},
     "seo.bundles.q2":{en:"How do I contact a bundle seller?",ar:"كيف أتواصل مع بائع الباقة؟"},
@@ -554,10 +558,10 @@
     });
     document.documentElement.setAttribute('lang', lang);
     (function(){   // static page titles follow the language (listing/seller pages set their own once data arrives)
-      const T = {'index':{ar:'سوق الأرقام | Souq Al Arqam – لوحات سيارات وأرقام موبايل مميزة في الأردن',en:'Souq Al Arqam | License Plates & VIP Mobile Numbers in Jordan'},
-        'plates':{ar:'لوحات سيارات مميزة للبيع في الأردن | سوق الأرقام',en:'Premium License Plates for Sale in Jordan | Souq Al Arqam'},
-        'numbers':{ar:'أرقام موبايل مميزة للبيع في الأردن | سوق الأرقام',en:'VIP Mobile Numbers for Sale in Jordan | Souq Al Arqam'},
-        'bundles':{ar:'باقات لوحات وأرقام مميزة للبيع | سوق الأرقام',en:'Plate & Number Bundles for Sale | Souq Al Arqam'},
+      const T = {'index':{ar:'سوق الأرقام | لوحات وأرقام سيارات وأرقام موبايل مميزة في الأردن',en:'Souq Al Arqam | Special License Plates & VIP Mobile Numbers in Jordan'},
+        'plates':{ar:'أرقام ولوحات سيارات مميزة للبيع في الأردن | سوق الأرقام',en:'Special Car Numbers & License Plates for Sale in Jordan | Souq Al Arqam'},
+        'numbers':{ar:'أرقام موبايل مميزة للبيع في الأردن: زين وأورانج وأمنية | سوق الأرقام',en:'VIP Mobile Numbers for Sale in Jordan: Zain, Orange, Umniah | Souq Al Arqam'},
+        'bundles':{ar:'باقات أرقام سيارات وأرقام موبايل مميزة للبيع في الأردن | سوق الأرقام',en:'Special Plate & Number Bundles for Sale in Jordan | Souq Al Arqam'},
         'packages':{ar:'الباقات المميزة | سوق الأرقام',en:'Featured Packages | Souq Al Arqam'},
         'add':{ar:'إضافة إعلان | سوق الأرقام',en:'Add a Listing | Souq Al Arqam'},
         'dashboard':{ar:'حسابي | سوق الأرقام',en:'My Account | Souq Al Arqam'},
@@ -1640,7 +1644,7 @@
     const old = document.getElementById('listingLd'); if(old) old.remove();
     if(it.seed){ setMeta('meta[name="robots"]', 'content', 'noindex'); return; }   // sample listings must not be indexed
     const ld = {'@context':'https://schema.org', '@type':'Product', name: kind + ' ' + label, description: desc, url: url, category: it.type === 'plate' ? 'Vehicle license plate' : 'Mobile phone number'};
-    if(hasPrice) ld.offers = {'@type':'Offer', priceCurrency:'JOD', price: String(priceN), availability: it.sold ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock', url: url};
+    if(hasPrice) ld.offers = {'@type':'Offer', priceCurrency:'JOD', price: String(priceN), availability: it.sold ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock', url: url};
     const sc = document.createElement('script'); sc.type = 'application/ld+json'; sc.id = 'listingLd'; sc.textContent = JSON.stringify(ld); document.head.appendChild(sc);
   }
   function itemLabel(item){ return item.type === 'plate' ? item.code + ' - ' + item.number : fmtMobile(item.value); }
@@ -1689,6 +1693,7 @@
     if(detailState !== 'ok'){
       body.style.display = 'none'; msg.style.display = 'block';
       msg.textContent = T(detailState === 'loading' ? 'detail.loading' : (detailState === 'error' ? 'auth.genericErr' : 'detail.notFound'));
+      if(detailState === 'missing' || detailState === 'error') setMeta('meta[name="robots"]', 'content', 'noindex');   // no soft-404s for unknown or removed ids
       return;
     }
     msg.style.display = 'none'; body.style.display = 'block';
@@ -2173,7 +2178,7 @@
       const j = await r.json().catch(()=>({}));
       if(!r.ok){ dashMsg('deleteMsg', j.error === 'admin' ? 'dash.deleteAdmin' : 'auth.genericErr', false); return false; }
       try{ await sb.auth.signOut(); }catch(err){}
-      currentUser = null; location.href = 'index.html' + (currentLang === 'ar' ? '?lang=ar' : '');
+      currentUser = null; location.href = './' + (currentLang === 'ar' ? '?lang=ar' : '');
     }catch(err){ dashMsg('deleteMsg','auth.genericErr',false); }
     finally{ btn.disabled = false; delete btn.dataset.armed; if(btn.isConnected) btn.textContent = translations['dash.deleteBtn'][currentLang]; }
     return false;

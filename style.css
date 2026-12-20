@@ -1363,3 +1363,6 @@ html[dir="rtl"] .page-hero h1{font-size:clamp(2.2rem,4.2vw,3.3rem);}
 @media (max-width:380px){ .nav-actions > .icon-btn:first-child{display:none !important;} }
 @media (max-width:340px){ .logo{font-size:.85rem !important;} .nav-actions .auth-guest .btn{padding:6px 5px !important; font-size:.7rem !important;} header .nav-row{gap:3px !important;} }
 @media (max-width:380px){ .nav-actions .icon-btn{width:30px !important; height:30px !important; font-size:.78rem !important;} .nav-actions .auth-guest .btn{padding:7px 6px !important; font-size:.72rem !important;} .logo{font-size:.92rem !important;} header .nav-row{gap:3px !important;} .nav-actions{gap:3px !important;} }
+
+/* SEO: descriptive line inside the homepage H1 */
+.hero-kw{display:block;font-size:.38em;font-weight:600;letter-spacing:0;margin-top:.6em;opacity:.85}

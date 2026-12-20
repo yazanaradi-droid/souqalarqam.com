@@ -740,7 +740,7 @@
     try{
       const c = await buildPlateCanvas(detailItem);
       const blob = await new Promise(r => c.toBlob(r, 'image/png'));
-      const name = 'xplate-' + String(itemLabel(detailItem)).replace(/[^0-9A-Za-z]+/g, '-') + '.png';
+      const name = 'souqalarqam-' + String(itemLabel(detailItem)).replace(/[^0-9A-Za-z]+/g, '-') + '.png';
       const file = new File([blob], name, {type:'image/png'});
       if(mode === 'share' && navigator.canShare && navigator.canShare({files:[file]})){
         await navigator.share({files:[file], title:SITE_MARK, text:SITE_MARK + ' - ' + itemLabel(detailItem), url:location.href});

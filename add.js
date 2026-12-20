@@ -80,8 +80,35 @@
     activeRow = document.querySelector('.ar-row'); updatePreview();
   }
   let activeRow = null;
+  /* packages: the preview is the real package card with every row the advertiser added (2 to 4) */
+  function multiPreview(box){
+    const clean = x => latin(x || '').replace(/[,\u066c\u060c\s]/g, '');
+    const okP = x => x !== '' && !isNaN(+x) && +x > 0;
+    const money = x => Number(x).toLocaleString('en-US') + ' ' + (isAr() ? 'دينار أردني' : 'JOD');
+    const contact = isAr() ? 'تواصل للسعر' : 'Contact for price';
+    const rowsEl = [...document.querySelectorAll('.ar-row')];
+    const items = rowsEl.map(r => {
+      const g = c => { const e = r.querySelector('.' + c); return e ? e.value : ''; };
+      if(type === 'plate') return {c:g('ar-code'), n:g('ar-num'), p:clean(g('ar-price')), empty:!g('ar-code') && !g('ar-num')};
+      const pre = g('ar-pre'), m = g('ar-mob').replace(/\s/g, '').toUpperCase();
+      let v = ((pre || '07X') + m); v = (v + 'XXXXXXXXXX').slice(0, 10);
+      return {v, p:clean(g('ar-price')), empty:!pre && !m};
+    });
+    const total = clean(pkgPriceVal()), hasTotal = okP(total);
+    const anyOwn = !hasTotal && items.some(i => okP(i.p));
+    const bottom = hasTotal ? money(total) : (anyOwn ? '' : contact);
+    const cell = i => '<div class="pkg-ncell' + (type === 'plate' ? ' pkg-cell' : '') + (i.empty ? ' prev-empty' : '') + '">' +
+      (type === 'plate' ? plateHtml(i.c || '1', i.n || '00000', false) : numBoxHtml(i.v)) +
+      (anyOwn ? '<div class="pkg-cellprice">' + escapeHtml(okP(i.p) ? money(i.p) : contact) + '</div>' : '') + '</div>';
+    const card = '<div class="listing-card pkg-card pkg-card-num"><div class="pkg-title">' + (isAr() ? 'عرض باقة' : 'Package offer') + '</div>' +
+      '<div class="pkg-frame' + (bottom ? ' pkg-has-bottom' : '') + (anyOwn ? ' pkg-has-own' : '') + '" style="--n:' + Math.max(1, Math.min(items.length, 4)) + '"><div class="pkg-ngrid">' + items.slice(0, 4).map(cell).join('') + '</div>' +
+      (bottom ? '<div class="pkg-price pkg-price-bottom">' + escapeHtml(bottom) + '</div>' : '') + '</div></div>';
+    box.innerHTML = '<div class="prev-label">' + (isAr() ? 'معاينة مباشرة' : 'Live preview') + '</div>' + card;
+    if(typeof fitPlates === 'function') fitPlates();
+  }
   function updatePreview(){
     const box = document.getElementById('addPrev'); if(!box) return;
+    if(multi){ multiPreview(box); return; }
     const r = (activeRow && document.body.contains(activeRow)) ? activeRow : document.querySelector('.ar-row'); if(!r) return;
     const val = c => { const e = r.querySelector('.' + c); return e ? e.value : ''; };
     const pr = val('ar-price');
@@ -104,7 +131,7 @@
     if(box.children.length >= MAXROWS) return;
     const d = document.createElement('div'); d.innerHTML = rowHtml(rows++);
     const el = d.firstChild; box.appendChild(el);
-    syncAddBtn();
+    syncAddBtn(); updatePreview();
     if(v){ for(const k in v){ const i = el.querySelector('.' + k); if(i) i.value = v[k]; } }
   }
   const pkgPriceVal = () => { const e = document.getElementById('pkgPrice'); return e ? e.value : ''; };
@@ -125,12 +152,13 @@
     } else if(t.classList.contains('ar-price') || t.id === 'pkgPrice') t.value = latin(t.value).replace(/[,٬،\s]/g, '').replace(/٫/g, '.').replace(/[^0-9.]/g, '');
   });
   document.addEventListener('focusin', function(e){ const r = e.target.closest && e.target.closest('.ar-row'); if(r){ activeRow = r; updatePreview(); } });
+  document.addEventListener('input', function(e){ if(e.target.id === 'pkgPrice') setTimeout(updatePreview, 0); });
   document.addEventListener('input', function(e){ if(e.target.closest && e.target.closest('.ar-row')){ activeRow = e.target.closest('.ar-row'); setTimeout(updatePreview, 0); } });
   document.addEventListener('change', function(e){ if(e.target.closest && e.target.closest('.ar-row')){ if(e.target.classList.contains('ar-pre')){ const mb = e.target.closest('.ar-row').querySelector('.ar-mob'); if(mb && e.target.value === '0722'){ const d = mb.value.replace(/\s/g,'').slice(0,6); mb.value = d.length > 3 ? d.slice(0,3) + ' ' + d.slice(3) : d; } } updatePreview(); } });
   document.addEventListener('click', function(e){
     const t = e.target.closest && e.target.closest('#addRowBtn, .ar-rm'); if(!t) return;
     if(t.id === 'addRowBtn'){ addRow(); }
-    else { const r = t.closest('.ar-row'); if(document.querySelectorAll('.ar-row').length > 1){ r.remove(); syncAddBtn(); } else r.querySelectorAll('input').forEach(i => i.value = ''); }
+    else { const r = t.closest('.ar-row'); if(document.querySelectorAll('.ar-row').length > 1){ r.remove(); syncAddBtn(); updatePreview(); } else r.querySelectorAll('input').forEach(i => i.value = ''); }
   });
 
   function parse(r){

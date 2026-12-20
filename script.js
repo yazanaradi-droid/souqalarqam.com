@@ -1091,12 +1091,13 @@
     const T = k => translations[k][currentLang];
     const mem = item.members, shown = mem.slice(0, 10), extra = mem.length - shown.length;
     const hasTotal = !!(item.price !== '' && item.price != null && !isNaN(parseFloat(item.price)));
-    if(item.type !== 'plate'){
+    {
+      const isPl = item.type === 'plate';
       const ownOf = m => (m.ownPrice !== '' && m.ownPrice != null && !isNaN(parseFloat(m.ownPrice)));
       const anyOwn = !hasTotal && mem.some(ownOf);
-      const ncell = m => '<div class="pkg-ncell">' + numBoxHtml(m.value) + (anyOwn ? '<div class="pkg-cellprice">' + priceText({price: ownOf(m) ? m.ownPrice : ''}) + '</div>' : '') + '</div>';
+      const ncell = m => '<div class="' + (isPl ? 'pkg-ncell pkg-cell' : 'pkg-ncell') + '">' + (isPl ? plateHtml(m.code, m.number, false) : numBoxHtml(m.value)) + (anyOwn ? '<div class="pkg-cellprice">' + priceText({price: ownOf(m) ? m.ownPrice : ''}) + '</div>' : '') + '</div>';
       const bottom = hasTotal ? priceText(item) : (anyOwn ? '' : priceText({price: ''}));
-      const cnt = T('bundle.numbers').replace('{n}', mem.length);
+      const cnt = T(isPl ? 'bundle.plates' : 'bundle.numbers').replace('{n}', mem.length);
       const ph = !item.phoneMasked ? '' : '<span class="card-phone' + ' card-phone-btn' + '" role="button" tabindex="0" data-contact="' + escapeHtml(item.id) + '"><span class="ph-ico">\ud83d\udcde</span>' + '<b>' + T('feat.callLabel') + '</b> ' + '<span class="ph-num">' + escapeHtml(item.phoneMasked) + '</span></span>';
       return '<a class="listing-card pkg-card pkg-card-num' + (item.featured ? ' is-featured' : '') + (item.sold ? ' is-sold' : '') + '" href="' + listingHref(item) + '">' +
         (item.featured ? '<span class="feat-star" title="' + T('feat.badge') + '">\u2605</span>' : '') + favBtnHtml(item.id) +

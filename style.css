@@ -1420,3 +1420,19 @@ html[dir="rtl"] .page-hero h1{font-size:clamp(2.2rem,4.2vw,3.3rem);}
 /* packages: one compact card, items stacked in a single column (2 to 4 plates / numbers) */
 .pkg-card .pkg-grid, .pkg-ngrid{grid-template-columns:1fr !important; gap:10px;}
 .pkg-card .pkg-cell .plate{width:100%; max-width:340px;}
+
+/* every package card has the same frame size, whether it holds 2, 3 or 4 items: the items share the height */
+.pkg-card .pkg-frame{--fh:250px; --bb:0px; --pp:0px; --item:calc((var(--fh) - 30px - var(--bb) - (var(--n) - 1) * 8px) / var(--n));
+  height:var(--fh); box-sizing:border-box; display:flex; flex-direction:column; justify-content:space-evenly; padding:10px 12px; overflow:hidden;}
+.pkg-card .pkg-frame.pkg-has-bottom{--bb:46px;}
+.pkg-card .pkg-frame.pkg-has-own{--pp:20px;}
+.pkg-card .pkg-grid, .pkg-card .pkg-ngrid{flex:1; display:flex !important; flex-direction:column; justify-content:space-evenly; gap:8px; min-height:0;}
+.pkg-card .pkg-cell, .pkg-card .pkg-ncell{flex:none; margin:0; gap:0;}
+.pkg-card .pkg-cell .plate{width:min(100%, calc(var(--item) * 4.5)) !important; max-width:300px !important; margin:0 auto !important;}
+.pkg-card .numrow{margin:0;}
+.pkg-card .numbox{display:flex; align-items:center; justify-content:center; padding:0 6px; height:min(54px, calc(var(--item) - var(--pp))); font-size:min(clamp(.78rem, calc((100cqw - 66px) / 8.6), 1.35rem), calc((var(--item) - var(--pp)) * .52));}
+.pkg-card .op-logo{width:min(36px, calc(var(--item) - var(--pp))); height:min(36px, calc(var(--item) - var(--pp)));}
+.pkg-card .op-logo.nologo{height:auto; width:46px;}
+.pkg-card .pkg-cellprice{height:var(--pp); line-height:var(--pp); font-size:.82rem; white-space:nowrap; overflow:hidden;}
+.pkg-card .pkg-price-bottom{margin:0; padding:0; height:var(--bb); display:flex; align-items:center; justify-content:center; font-size:1.25rem; border-top:1px dashed var(--line);}
+.pkg-card .pkg-count{display:none;}

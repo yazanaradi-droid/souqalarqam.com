@@ -1101,7 +1101,7 @@
       return '<a class="listing-card pkg-card pkg-card-num' + (item.featured ? ' is-featured' : '') + (item.sold ? ' is-sold' : '') + '" href="' + listingHref(item) + '">' +
         (item.featured ? '<span class="feat-star" title="' + T('feat.badge') + '">\u2605</span>' : '') + favBtnHtml(item.id) +
         '<div class="pkg-title">' + T('bundle.offer') + '</div>' +
-        '<div class="pkg-frame"><div class="pkg-ngrid">' + mem.slice(0, 6).map(ncell).join('') + '</div>' +
+        '<div class="pkg-frame' + (bottom ? ' pkg-has-bottom' : '') + (anyOwn ? ' pkg-has-own' : '') + '" style="--n:' + Math.min(mem.length, 6) + '"><div class="pkg-ngrid">' + mem.slice(0, 6).map(ncell).join('') + '</div>' +
         (bottom ? '<div class="pkg-price pkg-price-bottom">' + bottom + '</div>' : '') +
         (item.sold ? '<span class="sold-corner"><span class="sold-ribbon">' + T('sold.label') + '</span></span>' : '') + '</div>' +
         '<div class="pkg-count">' + cnt + '</div>' + ph +
@@ -1114,7 +1114,7 @@
     return '<a class="listing-card pkg-card' + (item.featured ? ' is-featured' : '') + (item.sold ? ' is-sold' : '') + '" href="' + listingHref(item) + '">' +
       (item.featured ? '<span class="feat-star" title="' + T('feat.badge') + '">\u2605</span>' : '') + favBtnHtml(item.id) +
       '<div class="pkg-title">' + T('bundle.offer') + '</div>' +
-      '<div class="pkg-frame"><div class="pkg-grid">' + shown.map(cell).join('') + '</div>' +
+      '<div class="pkg-frame" style="--n:' + Math.min(shown.length, 6) + '"><div class="pkg-grid">' + shown.map(cell).join('') + '</div>' +
       (extra > 0 ? '<div class="pkg-more">' + T('bundle.more').replace('{n}', extra) + '</div>' : '') +
       (item.sold ? '<span class="sold-corner"><span class="sold-ribbon">' + T('sold.label') + '</span></span>' : '') + '</div>' +
       (hasTotal ? '<div class="pkg-price">' + priceText(item) + '</div>' : '') + '<div class="pkg-count">' + count + '</div>' + phoneHtml +

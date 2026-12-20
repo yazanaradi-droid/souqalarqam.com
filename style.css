@@ -1386,3 +1386,9 @@ html[dir="rtl"] .page-hero h1{font-size:clamp(2.2rem,4.2vw,3.3rem);}
   .listing-card .num-icon{display:none;}
   .listing-card .row .value{font-size:min(1.3rem, calc((100cqw - 26px) / 8.6)); letter-spacing:.05em; word-spacing:.1em; padding:8px 8px;}
 }
+@container (max-width:300px){
+  .listing-card .card-phone{max-width:100%; box-sizing:border-box; gap:5px; padding:8px 6px; white-space:nowrap; justify-content:center; font-size:min(.9rem, calc(100cqw / 11));}
+  .listing-card .card-phone.card-phone-btn{padding:8px 6px; font-size:min(.9rem, calc(100cqw / 11));}
+  .listing-card .card-phone .ph-ico{font-size:1em; flex:none;}
+}
+@container (max-width:300px){ .listing-card .card-phone > b{display:none;} }

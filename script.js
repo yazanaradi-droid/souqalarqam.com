@@ -1097,7 +1097,7 @@
       const ncell = m => '<div class="pkg-ncell">' + numBoxHtml(m.value) + (anyOwn ? '<div class="pkg-cellprice">' + priceText({price: ownOf(m) ? m.ownPrice : ''}) + '</div>' : '') + '</div>';
       const bottom = hasTotal ? priceText(item) : (anyOwn ? '' : priceText({price: ''}));
       const cnt = T('bundle.numbers').replace('{n}', mem.length);
-      const ph = !item.phoneMasked ? '' : '<span class="card-phone' + (item.featured ? ' card-phone-btn' : '') + '" role="button" tabindex="0" data-contact="' + escapeHtml(item.id) + '"><span class="ph-ico">\ud83d\udcde</span>' + (item.featured ? '<b>' + T('feat.callLabel') + '</b> ' : '') + '<span class="ph-num">' + escapeHtml(item.phoneMasked) + '</span></span>';
+      const ph = !item.phoneMasked ? '' : '<span class="card-phone' + ' card-phone-btn' + '" role="button" tabindex="0" data-contact="' + escapeHtml(item.id) + '"><span class="ph-ico">\ud83d\udcde</span>' + '<b>' + T('feat.callLabel') + '</b> ' + '<span class="ph-num">' + escapeHtml(item.phoneMasked) + '</span></span>';
       return '<a class="listing-card pkg-card pkg-card-num' + (item.featured ? ' is-featured' : '') + (item.sold ? ' is-sold' : '') + '" href="' + listingHref(item) + '">' +
         (item.featured ? '<span class="feat-star" title="' + T('feat.badge') + '">\u2605</span>' : '') + favBtnHtml(item.id) +
         '<div class="pkg-title">' + T('bundle.offer') + '</div>' +
@@ -1110,7 +1110,7 @@
     const cp = m => { const own = (m.ownPrice !== '' && m.ownPrice != null && !isNaN(parseFloat(m.ownPrice))); if(!own && hasTotal) return ''; return '<div class="pkg-cellprice">' + priceText({price: own ? m.ownPrice : ''}) + '</div>'; };
     const cell = m => m.type === 'plate' ? '<div class="pkg-cell">' + plateHtml(m.code, m.number, false) + cp(m) + '</div>' : '<div class="pkg-cell pkg-numcell"><span class="pkg-numtxt">' + escapeHtml(fmtMobile(m.value)) + '</span>' + cp(m) + '</div>';
     const count = T(item.type === 'plate' ? 'bundle.plates' : 'bundle.numbers').replace('{n}', mem.length);
-    const phoneHtml = !item.phoneMasked ? '' : '<span class="card-phone' + (item.featured ? ' card-phone-btn' : '') + '" role="button" tabindex="0" data-contact="' + escapeHtml(item.id) + '"><span class="ph-ico">\ud83d\udcde</span>' + (item.featured ? '<b>' + T('feat.callLabel') + '</b> ' : '') + '<span class="ph-num">' + escapeHtml(item.phoneMasked) + '</span></span>';
+    const phoneHtml = !item.phoneMasked ? '' : '<span class="card-phone' + ' card-phone-btn' + '" role="button" tabindex="0" data-contact="' + escapeHtml(item.id) + '"><span class="ph-ico">\ud83d\udcde</span>' + '<b>' + T('feat.callLabel') + '</b> ' + '<span class="ph-num">' + escapeHtml(item.phoneMasked) + '</span></span>';
     return '<a class="listing-card pkg-card' + (item.featured ? ' is-featured' : '') + (item.sold ? ' is-sold' : '') + '" href="' + listingHref(item) + '">' +
       (item.featured ? '<span class="feat-star" title="' + T('feat.badge') + '">\u2605</span>' : '') + favBtnHtml(item.id) +
       '<div class="pkg-title">' + T('bundle.offer') + '</div>' +

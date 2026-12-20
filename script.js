@@ -936,6 +936,15 @@
     const c = carrierOf(v); if(!c) return '';
     return '<span class="carrier-chip carrier-' + c + '">' + translations['carrier.' + c][currentLang] + '</span>';
   }
+  /* phone number = carrier logo + the number inside a framed box (logo files: images/carriers/<zain|orange|umniah>.png; falls back to the carrier name) */
+  function carrierLogoHtml(v){
+    const c = carrierOf(v); if(!c) return '<span class="op-logo op-none"></span>';
+    const nm = translations['carrier.' + c][currentLang];
+    return '<span class="op-logo op-' + c + '" data-name="' + escapeHtml(nm) + '"><img src="images/carriers/' + c + '.png" alt="' + escapeHtml(nm) + '" loading="lazy" onerror="this.parentNode.classList.add(\'nologo\');this.remove()"></span>';
+  }
+  function numBoxHtml(v, cls){
+    return '<div class="numrow' + (cls ? ' ' + cls : '') + '">' + carrierLogoHtml(v) + '<div class="numbox">' + escapeHtml(fmtMobile(v)) + '</div></div>';
+  }
   function listingCardHtml(item){
     if(item.isPackage) return packageCardHtml(item);
     const badgeKey = item.type === 'plate' ? 'listings.plateBadge' : 'listings.numberBadge';
@@ -944,7 +953,7 @@
     const priceLabel = currentLang === 'ar' ? '\u062f\u064a\u0646\u0627\u0631' : 'JOD';
     const valueBlock = item.type === 'plate'
       ? plateHtml(item.code, item.number, false)
-      : '<div class="row"><div class="num-icon">\ud83d\udcf1</div><div class="value">' + escapeHtml(fmtMobile(item.value)) + '</div></div>' + carrierChip(item.value);
+      : numBoxHtml(item.value);
     const T = k => translations[k][currentLang];
     const phoneHtml = !item.phoneMasked ? '' : (true
       ? '<span class="card-phone card-phone-btn" role="button" tabindex="0" data-contact="' + escapeHtml(item.id) + '"><span class="ph-ico">\ud83d\udcde</span><b>' + T('feat.callLabel') + '</b> <span class="ph-num">' + escapeHtml(item.phoneMasked) + '</span></span>'
@@ -1020,6 +1029,22 @@
     const T = k => translations[k][currentLang];
     const mem = item.members, shown = mem.slice(0, 10), extra = mem.length - shown.length;
     const hasTotal = !!(item.price !== '' && item.price != null && !isNaN(parseFloat(item.price)));
+    if(item.type !== 'plate'){
+      const ownOf = m => (m.ownPrice !== '' && m.ownPrice != null && !isNaN(parseFloat(m.ownPrice)));
+      const anyOwn = !hasTotal && mem.some(ownOf);
+      const ncell = m => '<div class="pkg-ncell">' + numBoxHtml(m.value) + (anyOwn ? '<div class="pkg-cellprice">' + priceText({price: ownOf(m) ? m.ownPrice : ''}) + '</div>' : '') + '</div>';
+      const bottom = hasTotal ? priceText(item) : (anyOwn ? '' : priceText({price: ''}));
+      const cnt = T('bundle.numbers').replace('{n}', mem.length);
+      const ph = !item.phoneMasked ? '' : '<span class="card-phone' + (item.featured ? ' card-phone-btn' : '') + '" role="button" tabindex="0" data-contact="' + escapeHtml(item.id) + '"><span class="ph-ico">\ud83d\udcde</span>' + (item.featured ? '<b>' + T('feat.callLabel') + '</b> ' : '') + '<span class="ph-num">' + escapeHtml(item.phoneMasked) + '</span></span>';
+      return '<a class="listing-card pkg-card pkg-card-num' + (item.featured ? ' is-featured' : '') + (item.sold ? ' is-sold' : '') + '" href="' + listingHref(item) + '">' +
+        (item.featured ? '<span class="feat-star" title="' + T('feat.badge') + '">\u2605</span>' : '') + favBtnHtml(item.id) +
+        '<div class="pkg-title">' + T('bundle.offer') + '</div>' +
+        '<div class="pkg-frame"><div class="pkg-ngrid">' + mem.slice(0, 6).map(ncell).join('') + '</div>' +
+        (bottom ? '<div class="pkg-price pkg-price-bottom">' + bottom + '</div>' : '') +
+        (item.sold ? '<span class="sold-corner"><span class="sold-ribbon">' + T('sold.label') + '</span></span>' : '') + '</div>' +
+        '<div class="pkg-count">' + cnt + '</div>' + ph +
+        '<div class="meta">' + (item.created ? new Date(item.created).toLocaleDateString('en-GB') : '') + '</div></a>';
+    }
     const cp = m => { const own = (m.ownPrice !== '' && m.ownPrice != null && !isNaN(parseFloat(m.ownPrice))); if(!own && hasTotal) return ''; return '<div class="pkg-cellprice">' + priceText({price: own ? m.ownPrice : ''}) + '</div>'; };
     const cell = m => m.type === 'plate' ? '<div class="pkg-cell">' + plateHtml(m.code, m.number, false) + cp(m) + '</div>' : '<div class="pkg-cell pkg-numcell"><span class="pkg-numtxt">' + escapeHtml(fmtMobile(m.value)) + '</span>' + cp(m) + '</div>';
     const count = T(item.type === 'plate' ? 'bundle.plates' : 'bundle.numbers').replace('{n}', mem.length);
@@ -1718,7 +1743,7 @@
 
     document.getElementById('detailVisual').innerHTML = (it.type === 'plate'
       ? plateHtml(it.code, it.number, true)
-      : '<div class="number-lg">' + escapeHtml(fmtMobile(it.value)) + '</div>') + favBtnHtml(it.id) +
+      : '<div class="numrow numrow-lg">' + carrierLogoHtml(it.value) + '<div class="number-lg">' + escapeHtml(fmtMobile(it.value)) + '</div></div>') + favBtnHtml(it.id) +
       '<div class="img-actions"><button type="button" class="btn btn-ghost" onclick="plateImage(\'download\', this)">\u2b07 ' + T('img.download') + '</button>' +
       '<button type="button" class="btn btn-ghost" onclick="plateImage(\'share\', this)">\u2197 ' + T('img.share') + '</button></div>';
 
@@ -1735,9 +1760,9 @@
     let pk = document.getElementById('detailPkg');
     if(!pk){ pk = document.createElement('div'); pk.id = 'detailPkg'; document.getElementById('detailPrice').insertAdjacentElement('afterend', pk); }
     const mem = it.pkgId ? userListings.filter(x => x.pkgId === it.pkgId && x.type === it.type) : [];
-    pk.innerHTML = mem.length > 1 ? '<div class="pkg-title" style="margin:10px 0 6px">' + T('bundle.inThis') + ' (' + mem.length + ')</div><div class="pkg-grid">' + mem.map(m => m.type === 'plate' ? '<a class="pkg-cell" href="' + listingHref(m) + '">' + plateHtml(m.code, m.number, false) + '</a>' : '<a class="pkg-cell pkg-numcell" href="' + listingHref(m) + '">' + escapeHtml(fmtMobile(m.value)) + '</a>').join('') + '</div>' : '';
+    pk.innerHTML = mem.length > 1 ? '<div class="pkg-title" style="margin:10px 0 6px">' + T('bundle.inThis') + ' (' + mem.length + ')</div><div class="pkg-grid">' + mem.map(m => m.type === 'plate' ? '<a class="pkg-cell" href="' + listingHref(m) + '">' + plateHtml(m.code, m.number, false) + '</a>' : '<a class="pkg-ncell" href="' + listingHref(m) + '">' + numBoxHtml(m.value) + '</a>').join('') + '</div>' : '';
     document.getElementById('detailPrice').innerHTML = detailPriceText(it) + (it.sold ? ' <span class="sold-badge">' + T('sold.label') + '</span>' : '');
-    const dcar = document.getElementById('detailCarrier'); if(dcar) dcar.innerHTML = it.type === 'number' ? carrierChip(it.value) : '';
+    const dcar = document.getElementById('detailCarrier'); if(dcar) dcar.innerHTML = '';
 
     wireShare();
     const sl = document.getElementById('sellerAdsLink');
@@ -2261,7 +2286,7 @@
       '<button class="btn btn-gold" type="button" onclick="openUpload(\'' + type + '\', event)">' + T(type === 'plate' ? 'page.uploadCta.plate' : 'page.uploadCta.number') + '</button></div>';
     if(!items.length) return '<div class="dash-card">' + head + '<p class="dash-note">' + T(type === 'plate' ? 'dash.noPlates' : 'dash.noNumbers') + '</p></div>';
     return '<div class="dash-card">' + head + '<div class="my-grid">' + items.map(it => {
-      const vis = it.type === 'plate' ? plateHtml(it.code, it.number, false) : '<div class="row"><div class="num-icon">📱</div><div class="value">' + escapeHtml(fmtMobile(it.value)) + '</div></div>';
+      const vis = it.type === 'plate' ? plateHtml(it.code, it.number, false) : numBoxHtml(it.value);
       const date = it.created ? new Date(it.created).toLocaleDateString('en-GB') : '';
       return '<div class="my-item' + (it.featured ? ' is-featured' : '') + (it.sold ? ' is-sold' : '') + '">' + (it.featured ? '<span class="feat-star" title="' + T('feat.badge') + '">\u2605</span>' : '') + favBtnHtml(it.id) + '<div class="card-visual">' + vis + (it.sold ? '<span class="sold-corner"><span class="sold-ribbon">' + T('sold.label') + '</span></span>' : '') + '</div>' +
         '<div class="price">' + priceText(it) + '</div><div class="meta">' + date + '</div>' +

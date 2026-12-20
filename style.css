@@ -1392,3 +1392,30 @@ html[dir="rtl"] .page-hero h1{font-size:clamp(2.2rem,4.2vw,3.3rem);}
   .listing-card .card-phone .ph-ico{font-size:1em; flex:none;}
 }
 @container (max-width:300px){ .listing-card .card-phone > b{display:none;} }
+
+/* ===== phone numbers: carrier logo + number in a framed box ===== */
+.numrow{display:flex; align-items:center; gap:8px; direction:ltr; width:100%; min-width:0; container-type:inline-size;}
+.op-logo{flex:0 0 auto; width:36px; height:36px; display:flex; align-items:center; justify-content:center;}
+.op-logo img{max-width:100%; max-height:100%; object-fit:contain; display:block;}
+.op-logo.op-none{display:none;}
+.op-logo.nologo{width:46px; height:auto; padding:5px 0; border-radius:999px; font-size:.64rem; font-weight:800; background:rgba(59,91,219,.14); color:var(--accent-text); white-space:nowrap;}
+.op-logo.nologo::after{content:attr(data-name);}
+.op-logo.nologo.op-zain{background:rgba(0,168,150,.15); color:#00776b;}
+.op-logo.nologo.op-orange{background:rgba(255,121,0,.16); color:#b85400;}
+.op-logo.nologo.op-umniah{background:rgba(220,30,60,.12); color:#b3162f;}
+.numbox{flex:1; min-width:0; text-align:center; direction:ltr; unicode-bidi:isolate; white-space:nowrap;
+  border:2px solid var(--gold); border-radius:12px; background:var(--surface-2);
+  font-family:var(--font-mono); font-weight:800; color:var(--text);
+  font-size:clamp(.78rem, calc((100cqw - 66px) / 8.6), 1.35rem); letter-spacing:.06em; word-spacing:.12em; padding:9px 6px;}
+.numrow-lg{justify-content:center; width:auto; max-width:100%; margin:0 auto; container-type:normal;}
+.numrow-lg .op-logo{width:56px; height:56px;}
+.numrow-lg .number-lg{flex:0 1 auto;}
+.listing-card .numrow{margin-bottom:12px;}
+
+/* number packages: 2 to 6 numbers in one frame, price under each number or one price at the bottom */
+.pkg-ngrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px 16px;}
+.pkg-ncell{display:flex; flex-direction:column; align-items:center; gap:4px; min-width:0; text-decoration:none; color:inherit;}
+.pkg-ncell .pkg-cellprice{font-size:.9rem;}
+.pkg-price-bottom{text-align:center; margin-top:14px; padding-top:12px; border-top:1px dashed var(--line); font-size:1.5rem;}
+.pkg-grid:has(.pkg-ncell){grid-template-columns:repeat(auto-fit,minmax(210px,1fr));}
+.pkg-card-num .pkg-frame{padding:16px 14px;}

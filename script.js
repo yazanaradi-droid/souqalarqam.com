@@ -1822,7 +1822,7 @@
     let pk = document.getElementById('detailPkg');
     if(!pk){ pk = document.createElement('div'); pk.id = 'detailPkg'; document.getElementById('detailPrice').insertAdjacentElement('afterend', pk); }
     const mem = it.pkgId ? userListings.filter(x => x.pkgId === it.pkgId && x.type === it.type) : [];
-    pk.innerHTML = mem.length > 1 ? '<div class="pkg-title" style="margin:10px 0 6px">' + T('bundle.inThis') + ' (' + mem.length + ')</div><div class="pkg-grid">' + mem.map(m => m.type === 'plate' ? '<a class="pkg-cell" href="' + listingHref(m) + '">' + plateHtml(m.code, m.number, false) + '</a>' : '<a class="pkg-ncell" href="' + listingHref(m) + '">' + numBoxHtml(m.value) + '</a>').join('') + '</div>' : '';
+    pk.innerHTML = mem.length > 1 ? '<div class="pkg-grid" style="margin-top:12px">' + mem.map(m => m.type === 'plate' ? '<a class="pkg-cell" href="' + listingHref(m) + '">' + plateHtml(m.code, m.number, false) + '</a>' : '<a class="pkg-ncell" href="' + listingHref(m) + '">' + numBoxHtml(m.value) + '</a>').join('') + '</div>' : '';
     document.getElementById('detailPrice').innerHTML = detailPriceText(it) + (it.sold ? ' <span class="sold-badge">' + T('sold.label') + '</span>' : '');
     const dcar = document.getElementById('detailCarrier'); if(dcar) dcar.innerHTML = '';
 

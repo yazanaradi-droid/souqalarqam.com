@@ -29,7 +29,7 @@
 <meta name="apple-mobile-web-app-title" content="سوق الأرقام">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script src="theme.js?v=2"></script>
-<link rel="stylesheet" href="style.css?v=202612211100">
+<link rel="stylesheet" href="style.css?v=202612211130">
 <link rel="stylesheet" href="jordan-plate/jordan-plate.css?v=202611231356">
 <script src="app-bridge.js?v=202612201720"></script>
 </head>
@@ -60,9 +60,10 @@
             <a href="#" onclick="goAdd('number','multi',event)" data-i18n="nav.uploadMulti">إضافة أرقام جديدة (متعددة)</a>
           </div>
         </li>
-        <li><a href="#" class="nav-how" onclick="openHow(event)"><svg class="how-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor" opacity=".16"/><path d="M9.5 7.6v8.8l7.2-4.4z" fill="currentColor"/></svg><span data-i18n="nav.how">كيف يعمل الموقع؟</span></a></li>
+        <li><a href="plate-designer.html" class="nav-draw" onclick="navTo('plate-designer.html', event)" data-i18n="nav.draw">ارسم لوحة سيارة</a></li>
         <li><a href="#" data-i18n="nav.more">المزيد ▾</a>
           <div class="dropdown">
+            <a href="#" onclick="openHow(event)" data-i18n="nav.how">كيف يعمل الموقع؟</a>
             <a href="#" onclick="openInfo('contact', event)" data-i18n="nav.contact">اتصل بنا</a>
             <a href="#" onclick="openInfo('about', event)" data-i18n="nav.about">من نحن</a>
             <a href="#" onclick="openInfo('privacy', event)" data-i18n="nav.privacy">سياسة الخصوصية</a>
@@ -357,7 +358,7 @@
 
 <script>const PAGE_TYPE = 'seller';</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="script.js?v=202612211100"></script>
+<script src="script.js?v=202612211130"></script>
 <script src="print-links.js?v=202611231356" defer></script>
 <script src="jordan-plate/jordan-plate.js?v=202611231356" defer></script>
 </body>

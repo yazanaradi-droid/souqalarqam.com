@@ -46,6 +46,7 @@
     "dash.noPhoneTitle":{en:"Your contact number is missing",ar:"رقم التواصل غير مضاف إلى حسابك"},
     "dash.noPhoneBody":{en:"Buyers cannot call or WhatsApp you without a number. Please contact support to add it to your account.",ar:"لا يستطيع المشترون الاتصال بك أو مراسلتك على واتساب بدون رقم. تواصل مع الدعم لإضافته إلى حسابك."},
     "dash.noPhoneBtn":{en:"Contact support",ar:"تواصل مع الدعم"},
+    "nav.draw":{en:"Draw a car plate",ar:"ارسم لوحة سيارة"},
     "nav.how":{en:"How does the site work?",ar:"كيف يعمل الموقع؟"},
     "how.tag":{en:"Quick guide",ar:"دليل سريع"},
     "how.title":{en:"How does Souq Al Arqam work?",ar:"كيف يعمل سوق الأرقام؟"},

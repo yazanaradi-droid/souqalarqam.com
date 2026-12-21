@@ -1504,9 +1504,7 @@ html[dir="rtl"] .hero-home h1{font-size:clamp(1.8rem,3.5vw,3.3rem) !important; l
 html:not([dir="rtl"]) .hero-home h1{font-size:clamp(1.9rem,3.6vw,3.3rem) !important; line-height:1.15;}
 .hero-home .lead{max-width:520px; font-size:1.05rem; line-height:1.9;}
 .hero-art{display:flex; justify-content:center;}
-.hero-art img{display:block; width:100%; max-width:640px; height:auto; border-radius:28px;
-  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 6.5%,#000 93.5%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 5.5%,#000 94.5%,transparent 100%);
-  -webkit-mask-composite:source-in; mask-image:linear-gradient(to right,transparent 0,#000 6.5%,#000 93.5%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 5.5%,#000 94.5%,transparent 100%); mask-composite:intersect;}
+.hero-art img{display:block; width:100%; max-width:640px; height:auto;}
 html[data-theme="light"] .hero-home{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 70 C240 10 480 110 760 60 S1200 20 1440 55 L1440 120 L0 120Z' fill='%23EEF2FF'/%3E%3Cpath d='M0 95 C300 50 560 125 840 88 S1250 60 1440 85 L1440 120 L0 120Z' fill='%23DDE6FF'/%3E%3C/svg%3E"),linear-gradient(180deg,#F6F9FF 0%,#DFE9FD 100%); background-repeat:no-repeat; background-position:bottom center,center; background-size:100% 90px,auto;}
 .hero-home .hero-cta3 .btn .bi{flex:none; margin-inline-end:8px;}
 .hero-home .hero-cta3{max-width:600px; margin-top:6px;}

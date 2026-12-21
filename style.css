@@ -1441,3 +1441,17 @@ html[dir="rtl"] .page-hero h1{font-size:clamp(2.2rem,4.2vw,3.3rem);}
 .bundle-add-row{display:flex; justify-content:flex-start; margin:18px 0 6px;}
 .bundle-add-row .btn{padding:12px 26px; font-weight:800; font-size:1rem; border-radius:999px; box-shadow:0 6px 16px rgba(59,91,219,.22);}
 .bundle-add-row .btn::before{content:'+'; font-size:1.25em; line-height:1; margin-inline-end:8px;}
+
+/* home: four category cards (plates, numbers, packages, draw a plate) */
+.cat-grid{grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px;}
+@media (max-width:1099px){.cat-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:640px){.cat-grid{grid-template-columns:1fr;}}
+.cat-visual-draw{padding:0; overflow:hidden;}
+.cat-visual-draw img{display:block; width:100%; height:100%; object-fit:cover;}
+@media (min-width:1100px){
+  .cat-card{padding:20px;}
+  .cat-card h3{font-size:1.45rem; line-height:1.35;}
+  .cat-visual{height:200px; min-height:200px; box-sizing:border-box;}
+  .cat-visual-plates .plate, .cat-visual-plates #catPlate{width:100%;}
+  .cat-visual-plates .plate{max-width:100%;}
+}

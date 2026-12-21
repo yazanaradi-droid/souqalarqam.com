@@ -81,7 +81,7 @@ Do not edit those files or that block by hand; change `listing.html` or the tool
 
 `numbers-zain.html`, `numbers-orange.html`, `numbers-umniah.html` and `plates-1-digit.html` … `plates-5-digits.html` target searches that do not depend on any one ad ("ارقام زين مميزة", "نمر رباعية" …). Their copy lives in `tools/landing-pages.mjs`; after editing it, or after changing `numbers.html` / `plates.html`, run:
 
-    node tools/gen-landing.mjs && node tools/prerender-ar.js
+    node tools/gen-landing.mjs && node tools/gen-guides.mjs && node tools/prerender-ar.js
 
 That rebuilds the pages from `numbers.html` / `plates.html`, their translations (the `LANDING-I18N` block in `script.js`), the "browse by" links (`LP-CHIPS`) and the footer links (`LP-FOOTER`). Each page opens with its filter set (`window.PRESET_SEARCH`), and `gen-listings.mjs` fills its ad list and adds it to the sitemap.
 
@@ -89,6 +89,8 @@ That rebuilds the pages from `numbers.html` / `plates.html`, their translations 
 
 `guides.html` and the `guide-*.html` articles are built from `tools/guides.mjs` (Arabic only) with:
 
-    node tools/gen-guides.mjs && node tools/prerender-ar.js
+    node tools/gen-landing.mjs && node tools/gen-guides.mjs && node tools/prerender-ar.js
+
+It also maintains the links to the guides: the header "More" menu (`GUIDES-NAV`), the home page cards (`GUIDES-HOME`) and the line under the questions on the category and landing pages (`GUIDES-LINK`). Run it after `gen-landing.mjs`, which rebuilds the landing pages without that line.
 
 Keep the rule written at the top of `tools/guides.mjs`: no official procedure, fee or price is stated as fact unless it has been checked. Update `GUIDES_UPDATED` when the text changes.

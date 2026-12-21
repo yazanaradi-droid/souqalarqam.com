@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 // Builds guides.html and one page per guide in tools/guides.mjs, using plates.html for the header and footer.
 // The guides are written in Arabic only; the article keeps lang="ar" dir="rtl" when the site is switched to English.
-// Idempotent. Usage: node tools/gen-guides.mjs   (then node tools/prerender-ar.js)
-import { readFileSync, writeFileSync } from 'node:fs';
+// Also links the guides from the header menu, the home page and the seo text of the category/landing pages.
+// Idempotent. Run after gen-landing.mjs: node tools/gen-landing.mjs && node tools/gen-guides.mjs && node tools/prerender-ar.js
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GUIDES, GUIDES_HUB, GUIDES_UPDATED } from './guides.mjs';
+import { LANDING_PAGES } from './landing-pages.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = 'https://souqalarqam.com';
@@ -60,4 +62,27 @@ for (const g of GUIDES) {
         author: { '@type': 'Organization', name: 'سوق الأرقام', url: `${BASE}/` },
         publisher: { '@type': 'Organization', name: 'سوق الأرقام', url: `${BASE}/` } }]);
 }
-console.log(`guides: hub + ${GUIDES.length} articles`);
+// ---- links to the guides from the rest of the site (idempotent, between markers) ----
+function between(h, name, html, anchorRe, place) {
+  const re = new RegExp(`<!-- ${name}:START -->[\\s\\S]*?<!-- ${name}:END -->\\n?`);
+  const block = `<!-- ${name}:START -->${html}<!-- ${name}:END -->\n`;
+  if (re.test(h)) return h.replace(re, block);
+  if (!anchorRe.test(h)) return null;
+  return h.replace(anchorRe, (m) => (place === 'before' ? block + m : m + block));
+}
+const navLink = '<a href="guides.html" data-i18n="lp.guides">أدلة الشراء والبيع</a>';
+const navAnchor = /<a href="#" onclick="openHow\(event\)" data-i18n="nav\.how">[^<]*<\/a>\n/;
+const seoLink = '<p class="seo-link" data-i18n-html="lp.guidesLink">قبل أن تدفع، اقرأ <a href="guide-buy-safely.html">قائمة التحقق للشراء بأمان</a> و<a href="guides.html">باقي الأدلة</a>.</p>';
+const seoAnchor = /(?<=<section class="seo-text">[\s\S]*?)<\/div><\/section>/;
+const SEO_LINK_PAGES = ['plates.html', 'numbers.html', 'bundles.html', ...LANDING_PAGES.map((p) => `${p.slug}.html`)];
+const homeCards = `<section class="guides-home"><div class="wrap"><h2 data-i18n="lp.guidesHome.t">قبل أن تشتري</h2><p data-i18n="lp.guidesHome.p">أدلة قصيرة تساعدك على شراء وبيع الأرقام المميزة بثقة.</p>` +
+  `<ul class="guide-list guide-grid" lang="ar" dir="rtl">${GUIDES.map(card).join('')}</ul><p class="seo-link"><a href="guides.html" data-i18n="lp.guidesHome.all">كل الأدلة</a></p></div></section>`;
+let nav = 0;
+for (const f of readdirSync(ROOT).filter((n) => n.endsWith('.html'))) {
+  let h = rd(f), out;
+  if ((out = between(h, 'GUIDES-NAV', navLink, navAnchor, 'after'))) { h = out; nav++; }
+  if (SEO_LINK_PAGES.includes(f)) { out = between(h, 'GUIDES-LINK', seoLink, seoAnchor, 'before'); if (!out) throw new Error(f + ': no seo-text'); h = out; }
+  if (f === 'index.html') { out = between(h, 'GUIDES-HOME', homeCards, /<section class="seo-text">/, 'before'); if (!out) throw new Error('index.html: no seo-text'); h = out; }
+  writeFileSync(path.join(ROOT, f), h);
+}
+console.log(`guides: hub + ${GUIDES.length} articles, menu link on ${nav} pages, home cards, guide link on ${SEO_LINK_PAGES.length} pages`);

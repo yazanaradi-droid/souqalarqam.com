@@ -1484,3 +1484,8 @@ html[dir="rtl"] .page-hero h1{font-size:clamp(2.2rem,4.2vw,3.3rem);}
 .guide-more{border-top:1px solid var(--line,#e5e8f0);margin-top:28px;padding-top:8px}
 .guide article ul:not(.guide-list){list-style:disc}
 .guide article p a,.guide article li a{color:var(--gold,#3B5BDB);text-decoration:underline;text-underline-offset:3px}
+.guides-home{padding:28px 0 8px}
+.guides-home h2{font-size:1.25rem;margin:0 0 6px}
+.guides-home > .wrap > p:not(.seo-link){color:var(--muted);margin:0 0 4px}
+.guide-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.guides-home .seo-link a{font-weight:700;color:var(--gold,#3B5BDB)}

@@ -71,8 +71,16 @@ What it enforces (server side, in the database):
 
 `tools/gen-listings.mjs` runs every 6 hours (`.github/workflows/sitemap.yml`, or run it by hand from the Actions tab). From the public feed it writes:
 
-- `listings/<id>.html`: one static page per active ad (title, description, canonical, Product JSON-LD and a visible summary), built from `listing.html`. Pages of sold or removed ads are deleted.
+- `listings/<id>.html`: one static page per active ad (title, description, canonical, Product JSON-LD only when the ad has a price, and a visible summary), built from `listing.html`. Pages of sold or removed ads are deleted.
 - The `STATIC-LISTINGS` block in `plates.html`, `numbers.html` and `bundles.html`: plain links to every active ad.
 - `sitemap.xml`.
 
 Do not edit those files or that block by hand; change `listing.html` or the tool instead. The mobile app build strips the block.
+
+## Evergreen landing pages (SEO)
+
+`numbers-zain.html`, `numbers-orange.html`, `numbers-umniah.html` and `plates-1-digit.html` … `plates-5-digits.html` target searches that do not depend on any one ad ("ارقام زين مميزة", "نمر رباعية" …). Their copy lives in `tools/landing-pages.mjs`; after editing it, or after changing `numbers.html` / `plates.html`, run:
+
+    node tools/gen-landing.mjs && node tools/prerender-ar.js
+
+That rebuilds the pages from `numbers.html` / `plates.html`, their translations (the `LANDING-I18N` block in `script.js`), the "browse by" links (`LP-CHIPS`) and the footer links (`LP-FOOTER`). Each page opens with its filter set (`window.PRESET_SEARCH`), and `gen-listings.mjs` fills its ad list and adds it to the sitemap.

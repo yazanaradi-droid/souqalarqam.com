@@ -1460,3 +1460,9 @@ html[dir="rtl"] .page-hero h1{font-size:clamp(2.2rem,4.2vw,3.3rem);}
 .cat-visual.cat-visual-img{padding:0 !important; height:auto !important; min-height:0 !important; aspect-ratio:3/2; overflow:hidden; display:block;}
 .cat-visual-img img{display:block; width:100%; height:100%; object-fit:cover;}
 .cat-card .cat-no{display:none;}
+/* "browse by" links on plates/numbers and the landing pages (tools/gen-landing.mjs) */
+.lp-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:4px 0 14px;font-size:.85rem}
+.lp-chips span{color:var(--muted);font-weight:700}
+.lp-chips a{border:1px solid var(--line,#e5e8f0);border-radius:999px;padding:4px 12px;color:var(--text);text-decoration:none;background:var(--surface-2,transparent)}
+.lp-chips a:hover{border-color:var(--gold,#c9a227)}
+.lp-chips a[aria-current="page"]{background:var(--gold,#c9a227);border-color:var(--gold,#c9a227);color:#fff;font-weight:700}

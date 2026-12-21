@@ -2,7 +2,7 @@
 //   1. listings/<id>.html   one page per active (not sold) public ad, made from listing.html, with its own
 //                           title, description, canonical, social tags, Product JSON-LD and a visible summary.
 //                           Pages of ads that were sold or removed are deleted, so they answer 404.
-//   2. plates.html, numbers.html, bundles.html: the block between <!-- STATIC-LISTINGS:START/END -->
+//   2. plates.html, numbers.html, bundles.html and the landing pages (tools/landing-pages.mjs): the block between <!-- STATIC-LISTINGS:START/END -->
 //                           gets plain links to every active ad (crawlers see the ads without running JS).
 //   3. sitemap.xml          the fixed pages + one URL per generated listing page.
 // Read-only towards the database: it calls the same public feed with the same publishable key as the website.
@@ -13,6 +13,7 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { LANDING_PAGES, landingMatch } from './landing-pages.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = 'https://souqalarqam.com';
@@ -20,7 +21,7 @@ const OUT_DIR = 'listings';
 const SB_URL = process.env.SB_URL || 'https://cjuxikvqdablznqhslpm.supabase.co';
 const SB_KEY = process.env.SB_KEY || 'sb_publishable_Y39vuvjU2AfkmJyl0buCRQ_dRmIitly';
 const MAX = 5000;                      // sitemap limit is 50,000; stay far below it
-const STATIC = ['/', '/plates.html', '/numbers.html', '/bundles.html', '/plate-designer.html'];
+const STATIC = ['/', '/plates.html', '/numbers.html', '/bundles.html', '/plate-designer.html', ...LANDING_PAGES.map((p) => `/${p.slug}.html`)];
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 const rd = (f) => readFileSync(path.join(ROOT, f), 'utf8');
@@ -164,6 +165,10 @@ const bundleItems = [...byPkg.values()].map((m) => {
   const price = first.pkg_price != null && Number(first.pkg_price) > 0 ? ` – ${esc(priceAr(Number(first.pkg_price)))}` : '';
   return `<li><a href="${OUT_DIR}/${first.id}.html">${kind} (${m.length}): ${m.map((x) => `<bdi dir="ltr">${esc(label(x))}</bdi>`).join('، ')}</a>${price}</li>`;
 });
+for (const p of LANDING_PAGES) {   // evergreen pages (tools/landing-pages.mjs): only the ads that fit each one
+  const m = ads.filter((a) => landingMatch(p, a));
+  putBlock(`${p.slug}.html`, block(p.listTitle, m.map(linkItem).join(''), m.length));
+}
 putBlock('bundles.html', block('كل الباقات المعروضة للبيع', bundleItems.join(''), bundleItems.length));
 
 const lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'];

@@ -1520,3 +1520,9 @@ html[data-theme="light"] .hero-home .hero-eyebrow{background:none !important; bo
 @media (max-width:900px){.hero-home-grid{grid-template-columns:1fr !important;}}
 /* hero: one flat colour matching the illustration background so it reads as a single image */
 html[data-theme="light"] .hero-home{background-color:#D7E5FE; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 70 C240 10 480 110 760 60 S1200 20 1440 55 L1440 120 L0 120Z' fill='%23E3ECFF'/%3E%3Cpath d='M0 95 C300 50 560 125 840 88 S1250 60 1440 85 L1440 120 L0 120Z' fill='%23F2F6FF'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:bottom center; background-size:100% 90px;}
+
+/* brand logo image (same as app icon wordmark) */
+.logo .logo-img{display:block; height:46px; width:auto; max-width:none;}
+@media (max-width:600px){.logo .logo-img{height:38px;}}
+footer .logo .logo-img{height:50px;}
+html[data-theme="dark"] .logo .logo-img{filter:brightness(0) invert(1);}

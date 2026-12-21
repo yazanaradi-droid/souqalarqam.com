@@ -84,3 +84,11 @@ Do not edit those files or that block by hand; change `listing.html` or the tool
     node tools/gen-landing.mjs && node tools/prerender-ar.js
 
 That rebuilds the pages from `numbers.html` / `plates.html`, their translations (the `LANDING-I18N` block in `script.js`), the "browse by" links (`LP-CHIPS`) and the footer links (`LP-FOOTER`). Each page opens with its filter set (`window.PRESET_SEARCH`), and `gen-listings.mjs` fills its ad list and adds it to the sitemap.
+
+## Guides (SEO)
+
+`guides.html` and the `guide-*.html` articles are built from `tools/guides.mjs` (Arabic only) with:
+
+    node tools/gen-guides.mjs && node tools/prerender-ar.js
+
+Keep the rule written at the top of `tools/guides.mjs`: no official procedure, fee or price is stated as fact unless it has been checked. Update `GUIDES_UPDATED` when the text changes.

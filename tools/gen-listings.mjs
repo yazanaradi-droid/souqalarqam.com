@@ -14,6 +14,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync } from 
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { LANDING_PAGES, landingMatch } from './landing-pages.mjs';
+import { GUIDES } from './guides.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = 'https://souqalarqam.com';
@@ -21,7 +22,7 @@ const OUT_DIR = 'listings';
 const SB_URL = process.env.SB_URL || 'https://cjuxikvqdablznqhslpm.supabase.co';
 const SB_KEY = process.env.SB_KEY || 'sb_publishable_Y39vuvjU2AfkmJyl0buCRQ_dRmIitly';
 const MAX = 5000;                      // sitemap limit is 50,000; stay far below it
-const STATIC = ['/', '/plates.html', '/numbers.html', '/bundles.html', '/plate-designer.html', ...LANDING_PAGES.map((p) => `/${p.slug}.html`)];
+const STATIC = ['/', '/plates.html', '/numbers.html', '/bundles.html', '/plate-designer.html', ...LANDING_PAGES.map((p) => `/${p.slug}.html`), '/guides.html', ...GUIDES.map((g) => `/${g.slug}.html`)];
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 const rd = (f) => readFileSync(path.join(ROOT, f), 'utf8');

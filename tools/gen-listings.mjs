@@ -94,7 +94,8 @@ function listingPage(tpl, it, bundleMates) {
   rep(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(desc)}">`, 'description');
   rep(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(title)}">\n<meta property="og:url" content="${url}">\n<link rel="canonical" href="${url}">`, 'og:title');
   rep(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(desc)}">`, 'og:description');
-  rep(/<\/head>/, `<script type="application/ld+json" id="listingLd">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n</head>`, '</head>');
+  // Google requires offers/review/aggregateRating on Product, and an Offer needs a price: no price, no Product markup
+  if (p) rep(/<\/head>/, `<script type="application/ld+json" id="listingLd">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n</head>`, '</head>');
   rep(/<div id="detailMsg"[^>]*>[^<]*<\/div>/, summary, 'detailMsg');
   rep(/<a id="detailCrumbType" href="[^"]*"><\/a>/, `<a id="detailCrumbType" href="${crumbHref}">${crumbText}</a>`, 'breadcrumb');
   rep(/<script>const PAGE_TYPE = 'listing';<\/script>/, `<script>window.LISTING_ID = ${JSON.stringify(it.id)};</script>\n<script>const PAGE_TYPE = 'listing';</script>`, 'PAGE_TYPE');

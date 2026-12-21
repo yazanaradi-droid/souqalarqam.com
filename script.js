@@ -1746,6 +1746,7 @@
     if(it.seed){ setMeta('meta[name="robots"]', 'content', 'noindex'); return; }   // sample listings must not be indexed
     const ld = {'@context':'https://schema.org', '@type':'Product', name: kind + ' ' + label, description: desc, url: url, category: it.type === 'plate' ? 'Vehicle license plate' : 'Mobile phone number'};
     if(hasPrice) ld.offers = {'@type':'Offer', priceCurrency:'JOD', price: String(priceN), availability: it.sold ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock', url: url};
+    if(!hasPrice) return;   // Product needs offers (an Offer needs a price), else Search Console flags it
     const sc = document.createElement('script'); sc.type = 'application/ld+json'; sc.id = 'listingLd'; sc.textContent = JSON.stringify(ld); document.head.appendChild(sc);
   }
   function itemLabel(item){ return item.type === 'plate' ? item.code + ' - ' + item.number : fmtMobile(item.value); }

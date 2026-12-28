@@ -10,15 +10,17 @@
 //
 //   node tools/gen-listings.mjs                       -> reads the live feed
 //   FEED_FILE=feed.json node tools/gen-listings.mjs   -> reads a saved JSON array instead (for testing)
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync, existsSync } from 'node:fs';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
+import { createRequire } from 'node:module';
 import { LANDING_PAGES, landingMatch } from './landing-pages.mjs';
 import { GUIDES } from './guides.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = 'https://souqalarqam.com';
 const OUT_DIR = 'listings';
+const IMG_DIR = 'listings/img';         // one 1200x630 picture per ad: Product image (required by Google) and social preview
 const SB_URL = process.env.SB_URL || 'https://cjuxikvqdablznqhslpm.supabase.co';
 const SB_KEY = process.env.SB_KEY || 'sb_publishable_Y39vuvjU2AfkmJyl0buCRQ_dRmIitly';
 const MAX = 5000;                      // sitemap limit is 50,000; stay far below it
@@ -57,6 +59,46 @@ function kindAr(it) {
 const ownPrice = (it) => { const n = parseFloat(it.price); return !isNaN(n) && n > 0 ? n : 0; };
 const priceAr = (n) => n.toLocaleString('en-US') + ' دينار أردني';
 
+function visualHtml(it) {
+  return it.type === 'plate' ? plateHtml(it.code, it.number) : `<div class="detail-number" dir="ltr">${esc(label(it))}</div>`;
+}
+const imgFile = (id) => path.join(ROOT, IMG_DIR, `${id}.png`);
+
+// Renders the missing pictures with Playwright (installed by the workflow). Without it the pages are still written,
+// just without a picture, and so without Product markup.
+async function renderImages(list) {
+  const missing = list.filter((a) => !existsSync(imgFile(a.id)));
+  if (!missing.length) return 0;
+  let pw;
+  try { pw = await import('playwright'); } catch { try { pw = createRequire(import.meta.url)('playwright'); } catch { /* not installed */ } }
+  if (!pw) { console.warn(`playwright not available: ${missing.length} listing pictures not rendered`); return 0; }
+  mkdirSync(path.join(ROOT, IMG_DIR), { recursive: true });
+  const tmp = path.join(ROOT, '.listing-image.tmp.html');
+  const browser = await pw.chromium.launch();
+  const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
+  let n = 0;
+  try {
+    for (const a of missing) {
+      writeFileSync(tmp, `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="jordan-plate/jordan-plate.css">
+<style>html,body{margin:0;background:#F4F6FB}body{width:1200px;height:630px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px}
+.v{width:940px;display:flex;justify-content:center}.v .plate.plate-lg{width:940px;max-width:940px}
+.v .detail-number{font:800 104px/1 'Cairo',Arial,sans-serif;letter-spacing:.04em;color:#0B1B4D;background:#fff;border:6px solid #3B5BDB;border-radius:28px;padding:34px 60px}
+.s{font:800 38px/1 'Cairo',Arial,sans-serif;color:#3B5BDB}</style></head>
+<body><div class="v">${visualHtml(a)}</div><div class="s">souqalarqam.com · سوق الأرقام</div></body></html>`);
+      await page.goto(pathToFileURL(tmp).href, { waitUntil: 'networkidle' });
+      // same fallback as the site: without the condensed plate font, squeeze the fallback font (html.no-cond)
+      await page.evaluate(async () => {
+        let ok = false; try { ok = (await document.fonts.load('700 1em "Barlow Condensed"')).length > 0; } catch {}
+        if (!ok) document.documentElement.classList.add('no-cond');
+        await document.fonts.ready;
+      });
+      await page.screenshot({ path: imgFile(a.id), type: 'png' });
+      n++;
+    }
+  } finally { await browser.close(); if (existsSync(tmp)) unlinkSync(tmp); }
+  return n;
+}
+
 function plateHtml(code, number) {
   return '<div class="plate plate-lg" style="--fs:.205"><div class="plate-country"><span class="ar">الاردن</span><span class="en">JORDAN</span></div>' +
     `<div class="plate-digits"><span class="pw"><span class="pc">${esc(code)}</span><span class="pd">-</span><span class="pn">${esc(number)}</span></span></div>` +
@@ -72,10 +114,12 @@ function listingPage(tpl, it, bundleMates) {
   const ld = { '@context': 'https://schema.org', '@type': 'Product', name: `${kind} ${lab}`, description: desc, url,
     category: it.type === 'plate' ? 'Vehicle license plate' : 'Mobile phone number',
     brand: { '@type': 'Brand', name: 'سوق الأرقام' } };
+  const img = existsSync(imgFile(it.id)) ? `${BASE}/${IMG_DIR}/${it.id}.png` : '';
+  if (img) ld.image = img;
   if (p) ld.offers = { '@type': 'Offer', priceCurrency: 'JOD', price: String(p), availability: 'https://schema.org/InStock', url };
   const crumbHref = it.pkg_id ? 'bundles.html' : (it.type === 'plate' ? 'plates.html' : 'numbers.html');
   const crumbText = it.pkg_id ? 'الباقات' : (it.type === 'plate' ? 'لوحات السيارات' : 'أرقام الهواتف');
-  const visual = it.type === 'plate' ? plateHtml(it.code, it.number) : `<div class="detail-number" dir="ltr">${esc(lab)}</div>`;
+  const visual = visualHtml(it);
   const mates = bundleMates.length > 1
     ? `<p>هذا الرقم جزء من باقة تضم ${bundleMates.length} ${it.type === 'plate' ? 'لوحات' : 'أرقام'}: ${bundleMates.map((m) => m.id === it.id ? `<bdi dir="ltr">${esc(label(m))}</bdi>` : `<a href="${OUT_DIR}/${m.id}.html"><bdi dir="ltr">${esc(label(m))}</bdi></a>`).join('، ')}.${it.pkg_price != null && Number(it.pkg_price) > 0 ? ' سعر الباقة ' + esc(priceAr(Number(it.pkg_price))) + '.' : ''}</p>`
     : '';
@@ -96,8 +140,12 @@ function listingPage(tpl, it, bundleMates) {
   rep(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(desc)}">`, 'description');
   rep(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(title)}">\n<meta property="og:url" content="${url}">\n<link rel="canonical" href="${url}">`, 'og:title');
   rep(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(desc)}">`, 'og:description');
-  // Google requires offers/review/aggregateRating on Product, and an Offer needs a price: no price, no Product markup
-  if (p) rep(/<\/head>/, `<script type="application/ld+json" id="listingLd">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n</head>`, '</head>');
+  if (img) {
+    rep(/<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${img}">`, 'og:image');
+    rep(/<meta name="twitter:image" content="[^"]*">/, `<meta name="twitter:image" content="${img}">`, 'twitter:image');
+  }
+  // Google requires an image, and offers/review/aggregateRating on Product, and an Offer needs a price: without both, no Product markup
+  if (p && img) rep(/<\/head>/, `<script type="application/ld+json" id="listingLd">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n</head>`, '</head>');
   rep(/<div id="detailMsg"[^>]*>[^<]*<\/div>/, summary, 'detailMsg');
   rep(/<a id="detailCrumbType" href="[^"]*"><\/a>/, `<a id="detailCrumbType" href="${crumbHref}">${crumbText}</a>`, 'breadcrumb');
   rep(/<script>const PAGE_TYPE = 'listing';<\/script>/, `<script>window.LISTING_ID = ${JSON.stringify(it.id)};</script>\n<script>const PAGE_TYPE = 'listing';</script>`, 'PAGE_TYPE');
@@ -147,6 +195,7 @@ mkdirSync(path.join(ROOT, OUT_DIR), { recursive: true });
 const byPkg = new Map();
 for (const a of ads) if (a.pkg_id) { if (!byPkg.has(a.pkg_id)) byPkg.set(a.pkg_id, []); byPkg.get(a.pkg_id).push(a); }
 for (const list of byPkg.values()) list.sort((a, b) => String(a.id).localeCompare(String(b.id)));
+const rendered = await renderImages(ads);
 const keep = new Set();
 for (const a of ads) {
   const f = `${a.id}.html`; keep.add(f);
@@ -155,6 +204,9 @@ for (const a of ads) {
 let removed = 0;
 for (const f of readdirSync(path.join(ROOT, OUT_DIR))) {
   if (f.endsWith('.html') && !keep.has(f)) { unlinkSync(path.join(ROOT, OUT_DIR, f)); removed++; }
+}
+if (existsSync(path.join(ROOT, IMG_DIR))) {
+  for (const f of readdirSync(path.join(ROOT, IMG_DIR))) if (!keep.has(f.replace(/\.png$/, '.html'))) unlinkSync(path.join(ROOT, IMG_DIR, f));
 }
 
 const plates = ads.filter((a) => a.type === 'plate' && !a.pkg_id);
@@ -181,4 +233,4 @@ for (const a of ads) {
 lines.push('</urlset>', '');
 wr('sitemap.xml', lines.join('\n'));
 
-console.log(`listings: ${ads.length} pages written, ${removed} removed | plates ${plates.length}, numbers ${numbers.length}, bundles ${byPkg.size} | sitemap ${STATIC.length + ads.length} URLs`);
+console.log(`listings: ${ads.length} pages written, ${removed} removed, ${rendered} pictures rendered | plates ${plates.length}, numbers ${numbers.length}, bundles ${byPkg.size} | sitemap ${STATIC.length + ads.length} URLs`);

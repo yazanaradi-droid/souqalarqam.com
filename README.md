@@ -71,7 +71,7 @@ What it enforces (server side, in the database):
 
 `tools/gen-listings.mjs` runs every 6 hours (`.github/workflows/sitemap.yml`, or run it by hand from the Actions tab). From the public feed it writes:
 
-- `listings/<id>.html`: one static page per active ad (title, description, canonical, Product JSON-LD only when the ad has a price, and a visible summary), built from `listing.html`. Pages of sold or removed ads are deleted.
+- `listings/<id>.html`: one static page per active ad (title, description, canonical, a 1200x630 picture in `listings/img/` (rendered with Playwright; used as og:image and Product image), Product JSON-LD only when the ad has a price and a picture, and a visible summary), built from `listing.html`. Pages of sold or removed ads are deleted.
 - The `STATIC-LISTINGS` block in `plates.html`, `numbers.html` and `bundles.html`: plain links to every active ad.
 - `sitemap.xml`.
 

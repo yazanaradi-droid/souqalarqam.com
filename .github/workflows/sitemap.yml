@@ -14,6 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Install Playwright (renders one picture per listing, listings/img/<id>.png)
+        run: npm install --no-save --no-package-lock playwright@1 && npx playwright install --with-deps chromium
       - name: Rebuild listings/*.html, the category link lists and sitemap.xml from the public feed
         run: node tools/gen-listings.mjs
       - name: Commit and publish only if something changed
